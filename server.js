@@ -3510,6 +3510,126 @@ function isValidAttendanceDate(
 
 
 /* =====================================================
+   NEW HELPER: VALIDATE DATE OF BIRTH (YYYY-MM-DD)
+
+   Separate from attendance dates because players
+   can be born before 2000.
+===================================================== */
+
+function isValidBirthDate(
+    value
+) {
+
+    const date =
+        String(
+            value || ""
+        )
+            .trim();
+
+
+    /* =========================================
+       FORMAT CHECK
+    ========================================= */
+
+    if (
+        !/^\d{4}-\d{2}-\d{2}$/.test(
+            date
+        )
+    ) {
+
+        return false;
+
+    }
+
+
+    const [
+        yearText,
+        monthText,
+        dayText
+    ] =
+        date.split("-");
+
+
+    const year =
+        Number(
+            yearText
+        );
+
+
+    const month =
+        Number(
+            monthText
+        );
+
+
+    const day =
+        Number(
+            dayText
+        );
+
+
+    const {
+
+        year:
+            currentYear
+
+    } =
+        getSouthAfricaDateParts();
+
+
+    /* =========================================
+       BASIC RANGE CHECK
+    ========================================= */
+
+    if (
+        year < 1900 ||
+        year > currentYear ||
+        month < 1 ||
+        month > 12 ||
+        day < 1 ||
+        day > 31
+    ) {
+
+        return false;
+
+    }
+
+
+    /* =========================================
+       REAL CALENDAR DATE CHECK
+    ========================================= */
+
+    const parsedDate =
+        new Date(
+            Date.UTC(
+                year,
+                month - 1,
+                day
+            )
+        );
+
+
+    return (
+
+        parsedDate.getUTCFullYear() ===
+        year
+
+        &&
+
+        parsedDate.getUTCMonth() ===
+        month - 1
+
+        &&
+
+        parsedDate.getUTCDate() ===
+        day
+
+    );
+
+}
+
+
+/* =====================================================
    HELPER: GET OR CREATE TRAINING SESSION
 ===================================================== */
 
@@ -5459,12 +5579,14 @@ app.get(
 
 
                             /*
-                               Supabase DATE fields normally
-                               return YYYY-MM-DD.
+                               UPDATED:
+                               Uses isValidBirthDate instead of
+                               isValidAttendanceDate, which
+                               rejected anyone born before 2000.
                             */
 
                             if (
-                                !isValidAttendanceDate(
+                                !isValidBirthDate(
                                     birthDate
                                 )
                             ) {
