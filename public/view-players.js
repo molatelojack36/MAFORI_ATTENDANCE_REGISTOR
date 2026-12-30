@@ -10,7 +10,6 @@
 let allPlayers = [];
 
 
-
 // ==========================================
 // LOAD ALL PLAYERS
 // ==========================================
@@ -36,7 +35,6 @@ async function loadPlayers() {
                 class="no-data"
             >
 
-                <i class="fa-solid fa-spinner fa-spin"></i>
 
                 Loading players...
 
@@ -118,15 +116,11 @@ async function loadPlayers() {
                 "error",
 
             title:
-                "Unable to Load Players",
+                "Unable to load players",
 
             html: `
 
-                <div style="
-                    font-family: Poppins, sans-serif;
-                    color: #64748b;
-                    line-height: 1.7;
-                ">
+                <div>
 
                     We could not load the Mafori FC
                     player list.
@@ -141,7 +135,7 @@ async function loadPlayers() {
             `,
 
             confirmButtonText:
-                '<i class="fa-solid fa-rotate-right"></i> Try Again',
+                "Try again",
 
             confirmButtonColor:
                 "#ff9800",
@@ -172,7 +166,6 @@ async function loadPlayers() {
     }
 
 }
-
 
 
 // ==========================================
@@ -211,7 +204,6 @@ function displayPlayers(
                     class="no-data"
                 >
 
-                    <i class="fa-solid fa-users-slash"></i>
 
                     No players registered.
 
@@ -225,7 +217,6 @@ function displayPlayers(
         return;
 
     }
-
 
 
     /* ======================================
@@ -349,10 +340,10 @@ function displayPlayers(
                             type="button"
                             class="action-btn edit"
                             onclick="editPlayer(${Number(player.id)})"
-                            title="Edit Player"
+                            title="Edit player"
                         >
 
-                            <i class="fa-solid fa-pen"></i>
+                            Edit
 
                         </button>
 
@@ -363,10 +354,10 @@ function displayPlayers(
                             type="button"
                             class="action-btn delete"
                             onclick="deletePlayer(${Number(player.id)})"
-                            title="Delete Player"
+                            title="Remove player"
                         >
 
-                            <i class="fa-solid fa-trash"></i>
+                            Remove
 
                         </button>
 
@@ -383,13 +374,11 @@ function displayPlayers(
 }
 
 
-
 // ==========================================
 // LOAD PLAYERS IMMEDIATELY
 // ==========================================
 
 loadPlayers();
-
 
 
 // ==========================================
@@ -405,7 +394,7 @@ const searchInput =
 if (searchInput) {
 
     searchInput.addEventListener(
-        "keyup",
+        "input",
         () => {
 
 
@@ -447,7 +436,6 @@ if (searchInput) {
 }
 
 
-
 // ==========================================
 // EDIT PLAYER
 // ==========================================
@@ -460,7 +448,6 @@ function editPlayer(
         `edit-player.html?id=${id}`;
 
 }
-
 
 
 // ==========================================
@@ -498,7 +485,6 @@ async function deletePlayer(
         );
 
 
-
     /* ======================================
        DELETE CONFIRMATION POPUP
     ====================================== */
@@ -510,18 +496,11 @@ async function deletePlayer(
                 "warning",
 
             title:
-                "Remove Player?",
+                "Remove this player?",
 
             html: `
 
                 <div class="delete-player-popup">
-
-
-                    <div class="delete-player-icon">
-
-                        <i class="fa-solid fa-user-minus"></i>
-
-                    </div>
 
 
                     <p>
@@ -548,7 +527,6 @@ async function deletePlayer(
 
                     <div class="delete-warning">
 
-                        <i class="fa-solid fa-triangle-exclamation"></i>
 
                         This action cannot be undone.
 
@@ -563,10 +541,10 @@ async function deletePlayer(
                 true,
 
             confirmButtonText:
-                '<i class="fa-solid fa-trash"></i> Yes, Remove Player',
+                "Yes, remove player",
 
             cancelButtonText:
-                '<i class="fa-solid fa-xmark"></i> Cancel',
+                "Cancel",
 
             confirmButtonColor:
                 "#dc3545",
@@ -599,7 +577,6 @@ async function deletePlayer(
         });
 
 
-
     /* ======================================
        CANCELLED
     ====================================== */
@@ -613,7 +590,6 @@ async function deletePlayer(
     }
 
 
-
     /* ======================================
        SHOW DELETING POPUP
     ====================================== */
@@ -621,17 +597,12 @@ async function deletePlayer(
     Swal.fire({
 
         title:
-            "Removing Player...",
+            "Removing player...",
 
         html: `
 
             <div class="deleting-player-popup">
 
-                <div class="deleting-icon">
-
-                    <i class="fa-solid fa-futbol"></i>
-
-                </div>
 
                 <p>
 
@@ -666,7 +637,6 @@ async function deletePlayer(
         }
 
     });
-
 
 
     /* ======================================
@@ -715,7 +685,6 @@ async function deletePlayer(
         }
 
 
-
         /* ======================================
            DELETE FAILED
         ====================================== */
@@ -735,7 +704,6 @@ async function deletePlayer(
         }
 
 
-
         /* ======================================
            UPDATE LOCAL PLAYER ARRAY
         ====================================== */
@@ -748,18 +716,14 @@ async function deletePlayer(
             );
 
 
-
         /* ======================================
            SUCCESS POPUP
         ====================================== */
 
         await Swal.fire({
 
-            icon:
-                "success",
-
             title:
-                "Player Removed!",
+                "Player removed",
 
             html: `
 
@@ -768,7 +732,6 @@ async function deletePlayer(
 
                     <div class="delete-success-name">
 
-                        <i class="fa-solid fa-user-check"></i>
 
                         ${safePlayerName}
 
@@ -781,15 +744,6 @@ async function deletePlayer(
                         successfully from Mafori FC.
 
                     </p>
-
-
-                    <span>
-
-                        <i class="fa-solid fa-circle-check"></i>
-
-                        Player Deleted
-
-                    </span>
 
 
                 </div>
@@ -818,7 +772,6 @@ async function deletePlayer(
         });
 
 
-
         /* ======================================
            RELOAD PLAYER LIST
         ====================================== */
@@ -841,7 +794,7 @@ async function deletePlayer(
                 "error",
 
             title:
-                "Unable to Remove Player",
+                "Unable to remove player",
 
             html: `
 
@@ -867,7 +820,7 @@ async function deletePlayer(
             `,
 
             confirmButtonText:
-                '<i class="fa-solid fa-rotate-right"></i> Try Again',
+                "Try again",
 
             confirmButtonColor:
                 "#ff9800",
@@ -884,195 +837,6 @@ async function deletePlayer(
     }
 
 }
-
-
-
-// ==========================================
-// LOGOUT
-// ==========================================
-
-async function logout() {
-
-
-    /* ======================================
-       CONFIRM LOGOUT
-    ====================================== */
-
-    const result =
-        await Swal.fire({
-
-            icon:
-                "question",
-
-            title:
-                "Logout from Mafori FC?",
-
-            html: `
-
-                <div class="logout-popup">
-
-
-                    <div class="logout-popup-icon">
-
-                        <i class="fa-solid fa-futbol"></i>
-
-                    </div>
-
-
-                    <p>
-
-                        Are you sure you want to logout?
-
-                    </p>
-
-
-                    <span>
-
-                        You will need to login again
-                        to access the Mafori FC
-                        Attendance Register.
-
-                    </span>
-
-
-                </div>
-
-            `,
-
-            showCancelButton:
-                true,
-
-            confirmButtonText:
-                '<i class="fa-solid fa-right-from-bracket"></i> Yes, Logout',
-
-            cancelButtonText:
-                '<i class="fa-solid fa-xmark"></i> Stay Logged In',
-
-            confirmButtonColor:
-                "#ff9800",
-
-            cancelButtonColor:
-                "#071a35",
-
-            reverseButtons:
-                true,
-
-            focusCancel:
-                true,
-
-            allowOutsideClick:
-                false,
-
-            customClass: {
-
-                popup:
-                    "mafori-popup",
-
-                confirmButton:
-                    "logout-confirm-button",
-
-                cancelButton:
-                    "logout-cancel-button"
-
-            }
-
-        });
-
-
-
-    /* ======================================
-       CANCEL LOGOUT
-    ====================================== */
-
-    if (
-        !result.isConfirmed
-    ) {
-
-        return;
-
-    }
-
-
-
-    /* ======================================
-       LOGGING OUT POPUP
-    ====================================== */
-
-    Swal.fire({
-
-        title:
-            "Logging Out...",
-
-        html: `
-
-            <div class="logout-loading-popup">
-
-                <div class="logout-loading-ball">
-
-                    <i class="fa-solid fa-futbol"></i>
-
-                </div>
-
-                <p>
-
-                    Signing you out of
-                    Mafori FC...
-
-                </p>
-
-            </div>
-
-        `,
-
-        showConfirmButton:
-            false,
-
-        allowOutsideClick:
-            false,
-
-        allowEscapeKey:
-            false,
-
-        customClass: {
-
-            popup:
-                "mafori-popup"
-
-        }
-
-    });
-
-
-
-    /* ======================================
-       REMOVE LOGIN SESSION
-    ====================================== */
-
-    localStorage.removeItem(
-        "user"
-    );
-
-
-    sessionStorage.clear();
-
-
-
-    /* ======================================
-       REDIRECT TO LOGIN
-    ====================================== */
-
-    setTimeout(
-        () => {
-
-            window.location.href =
-                "login.html";
-
-        },
-        1000
-    );
-
-}
-
 
 
 // ==========================================

@@ -1,402 +1,63 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>
-        Player Management | Mafori FC
-    </title>
-
-
-    <!-- ==========================================
-         GOOGLE FONT
-    =========================================== -->
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
-
-
-    <!-- ==========================================
-         FONT AWESOME
-    =========================================== -->
-
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
-    >
-
-
-    <!-- ==========================================
-         PLAYERS CSS
-    =========================================== -->
-
-    <link
-        rel="stylesheet"
-        href="players.css"
-    >
-
-
-    <!-- ==========================================
-         SWEETALERT
-    =========================================== -->
-
-    <script
-        src="https://cdn.jsdelivr.net/npm/sweetalert2@11"
-    ></script>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Players | Mafori FC</title>
+    <link rel="icon" href="crest.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 
 <body>
 
-
-    <!-- ==========================================
-         SIDEBAR
-    =========================================== -->
-
-    <aside class="sidebar">
-
-
-        <!-- ======================================
-             SIDEBAR TITLE
-        ======================================= -->
-
-        <h2>
-            MAFORI FC
-        </h2>
-
-
-        <!-- ======================================
-             NAVIGATION
-        ======================================= -->
-
-        <ul>
-
-
-            <!-- DASHBOARD -->
-
-            <li>
-
-                <a href="dashboard.html">
-
-                    <i class="fa-solid fa-house"></i>
-
-                    Dashboard
-
-                </a>
-
-            </li>
-
-
-            <!-- PLAYERS -->
-
-            <li class="active">
-
-                <a href="players.html">
-
-                    <i class="fa-solid fa-users"></i>
-
-                    Players
-
-                </a>
-
-            </li>
-
-
-            <!-- ATTENDANCE -->
-
-            <li>
-
-                <a href="attendance.html">
-
-                    <i class="fa-solid fa-calendar-check"></i>
-
-                    Attendance
-
-                </a>
-
-            </li>
-
-
-            <!-- REPORTS -->
-
-            <li>
-
-                <a href="reports.html">
-
-                    <i class="fa-solid fa-chart-column"></i>
-
-                    Reports
-
-                </a>
-
-            </li>
-
-
-            <!-- DOWNLOADS -->
-
-            <li>
-
-                <a href="downloads.html">
-
-                    <i class="fa-solid fa-download"></i>
-
-                    Downloads
-
-                </a>
-
-            </li>
-
-
-            <!-- SETTINGS -->
-
-            <li>
-
-                <a href="settings.html">
-
-                    <i class="fa-solid fa-gear"></i>
-
-                    Settings
-
-                </a>
-
-            </li>
-
-
-            <!-- LOGOUT -->
-
-            <li class="logout-menu-item">
-
-                <a
-                    href="#"
-                    id="logoutLink"
-                    onclick="logout(); return false;"
-                >
-
-                    <i class="fa-solid fa-right-from-bracket"></i>
-
-                    Logout
-
-                </a>
-
-            </li>
-
-
-        </ul>
-
-    </aside>
-
-
-
-    <!-- ==========================================
-         MAIN CONTENT
-    =========================================== -->
-
-    <main class="main-content">
-
-
-        <!-- ======================================
-             BACK BUTTON
-        ======================================= -->
-
-        <div class="back-button-container">
-
-            <button
-                type="button"
-                class="back-button"
-                onclick="window.location.href='dashboard.html'"
-            >
-
-                <i class="fa-solid fa-arrow-left"></i>
-
-                Back to Dashboard
-
-            </button>
-
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" href="dashboard.html">
+                <img src="crest.png" alt="">
+                Mafori FC
+            </a>
+            <nav class="site-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="players.html" class="active">Players</a>
+                <a href="attendance.html">Attendance</a>
+                <a href="reports.html">Reports</a>
+                <a href="downloads.html">Downloads</a>
+                <a href="settings.html">Settings</a>
+                <a class="logout-link" href="#" onclick="logout(); return false;">Log out</a>
+            </nav>
         </div>
+    </header>
 
-
-
-        <!-- ======================================
-             PAGE HEADER
-        ======================================= -->
-
-        <div class="header">
-
+    <div class="page-title">
+        <div class="wrap">
             <div>
-
-                <h1>
-
-                    <i class="fa-solid fa-users"></i>
-
-                    Player Management
-
-                </h1>
-
-
-                <p>
-
-                    Add, view, edit, search and manage
-                    Mafori FC players.
-
-                </p>
-
+                <h1>Players</h1>
+                <p>Everyone registered with the club.</p>
             </div>
-
         </div>
+    </div>
 
-
-
-        <!-- ======================================
-             MANAGEMENT CARDS
-        ======================================= -->
-
-        <div class="cards">
-
-
-            <!-- ADD PLAYER -->
-
-            <a
-                href="add-player.html"
-                class="card"
-            >
-
-                <i class="fa-solid fa-user-plus"></i>
-
-                <h2>
-                    Add Player
-                </h2>
-
-                <p>
-
-                    Add a new player to the Mafori FC
-                    squad and save their information.
-
-                </p>
-
-            </a>
-
-
-
-            <!-- VIEW PLAYERS -->
-
-            <a
-                href="view-players.html"
-                class="card"
-            >
-
-                <i class="fa-solid fa-users-viewfinder"></i>
-
-                <h2>
-                    View Players
-                </h2>
-
-                <p>
-
-                    View all registered players,
-                    their positions and current status.
-
-                </p>
-
-            </a>
-
-
-
-            <!-- SEARCH PLAYER -->
-
-            <a
-                href="view-players.html"
-                class="card"
-            >
-
-                <i class="fa-solid fa-magnifying-glass"></i>
-
-                <h2>
-                    Search Player
-                </h2>
-
-                <p>
-
-                    Find a player by name, nickname,
-                    player ID or position.
-
-                </p>
-
-            </a>
-
-
-
-            <!-- EDIT PLAYER -->
-
-            <a
-                href="view-players.html"
-                class="card"
-            >
-
-                <i class="fa-solid fa-user-pen"></i>
-
-                <h2>
-                    Edit Player
-                </h2>
-
-                <p>
-
-                    Update player information,
-                    position, date of birth or status.
-
-                </p>
-
-            </a>
-
-
-
-            <!-- REMOVE PLAYER -->
-
-            <a
-                href="remove-player.html"
-                class="card"
-            >
-
-                <i class="fa-solid fa-user-minus"></i>
-
-                <h2>
-                    Remove Player
-                </h2>
-
-                <p>
-
-                    Remove a player from the
-                    Mafori FC player register.
-
-                </p>
-
-            </a>
-
-
-        </div>
-
-
+    <main class="wrap">
+        <ul class="link-list">
+            <li><a href="view-players.html"><strong>Squad list</strong><span>Search the squad and edit player details</span></a></li>
+            <li><a href="add-player.html"><strong>Add a player</strong><span>Register a new player</span></a></li>
+            <li><a href="remove-player.html"><strong>Remove a player</strong><span>Take a player off the register</span></a></li>
+        </ul>
     </main>
 
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>&copy; 2026 Mafori Football Club</span>
+            <span>Designed and developed by <strong>Jack Sathekge</strong></span>
+        </div>
+    </footer>
 
-
-    <!-- ==========================================
-         PLAYERS JAVASCRIPT
-    =========================================== -->
-
-    <script src="players.js"></script>
-
-
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="common.js"></script>
 </body>
 
 </html>

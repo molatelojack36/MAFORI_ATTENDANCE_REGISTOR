@@ -2,522 +2,97 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>
-        Attendance | Mafori FC
-    </title>
-
-
-    <!-- ==========================================
-         GOOGLE FONT
-    =========================================== -->
-
-    <link
-        rel="preconnect"
-        href="https://fonts.googleapis.com"
-    >
-
-    <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin
-    >
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
-
-
-    <!-- ==========================================
-         FONT AWESOME
-    =========================================== -->
-
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    >
-
-
-    <!-- ==========================================
-         SWEETALERT
-    =========================================== -->
-
-    <script
-        src="https://cdn.jsdelivr.net/npm/sweetalert2@11"
-    ></script>
-
-
-    <!-- ==========================================
-         ATTENDANCE CSS
-    =========================================== -->
-
-    <link
-        rel="stylesheet"
-        href="attendance.css"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance | Mafori FC</title>
+    <link rel="icon" href="crest.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 
 <body>
 
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" href="dashboard.html">
+                <img src="crest.png" alt="">
+                Mafori FC
+            </a>
+            <nav class="site-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="players.html">Players</a>
+                <a href="attendance.html" class="active">Attendance</a>
+                <a href="reports.html">Reports</a>
+                <a href="downloads.html">Downloads</a>
+                <a href="settings.html">Settings</a>
+                <a class="logout-link" href="#" onclick="logout(); return false;">Log out</a>
+            </nav>
+        </div>
+    </header>
 
-    <!-- ==========================================
-         SIDEBAR
-    =========================================== -->
+    <div class="page-title">
+        <div class="wrap">
+            <div>
+                <h1>Attendance</h1>
+                <p>Mark today's register, or open an earlier date to correct it.</p>
+            </div>
+        </div>
+    </div>
 
-    <aside class="sidebar">
-
-
-        <!-- LOGO -->
-
-        <div class="logo">
-
-            <i class="fa-solid fa-futbol"></i>
-
-            <h2>
-                MAFORI FC
-            </h2>
-
+    <main class="wrap">
+        <div class="toolbar">
+            <div class="field">
+                <label for="attendanceDate">Date</label>
+                <input type="date" id="attendanceDate">
+            </div>
+            <button type="button" id="loadAttendance" class="button-navy">Open register</button>
+            <button type="button" id="todayButton" class="button-plain">Today</button>
+            <div class="search">
+                <label for="searchPlayer">Find a player</label>
+                <input type="text" id="searchPlayer" placeholder="Name, nickname or position" autocomplete="off">
+            </div>
         </div>
 
-
-        <!-- ======================================
-             NAVIGATION
-        ======================================= -->
-
-        <ul>
-
-
-            <!-- DASHBOARD -->
-
-            <li>
-
-                <a href="dashboard.html">
-
-                    <i class="fa-solid fa-house"></i>
-
-                    Dashboard
-
-                </a>
-
-            </li>
-
-
-            <!-- PLAYERS -->
-
-            <li>
-
-                <a href="players.html">
-
-                    <i class="fa-solid fa-users"></i>
-
-                    Players
-
-                </a>
-
-            </li>
-
-
-            <!-- ATTENDANCE -->
-
-            <li class="active">
-
-                <a href="attendance.html">
-
-                    <i class="fa-solid fa-clipboard-check"></i>
-
-                    Attendance
-
-                </a>
-
-            </li>
-
-
-            <!-- REPORTS -->
-
-            <li>
-
-                <a href="reports.html">
-
-                    <i class="fa-solid fa-chart-column"></i>
-
-                    Reports
-
-                </a>
-
-            </li>
-
-
-            <!-- DOWNLOADS -->
-
-            <li>
-
-                <a href="downloads.html">
-
-                    <i class="fa-solid fa-download"></i>
-
-                    Downloads
-
-                </a>
-
-            </li>
-
-
-            <!-- LOGOUT -->
-
-            <li>
-
-                <a
-                    href="#"
-                    onclick="logout(); return false;"
-                >
-
-                    <i class="fa-solid fa-right-from-bracket"></i>
-
-                    Logout
-
-                </a>
-
-            </li>
-
-        </ul>
-
-    </aside>
-
-
-
-    <!-- ==========================================
-         MAIN CONTENT
-    =========================================== -->
-
-    <main class="main-content">
-
-
-        <!-- ======================================
-             PAGE HEADER
-        ======================================= -->
-
-        <div class="header">
-
-            <h1>
-
-                <i class="fa-solid fa-clipboard-check"></i>
-
-                Player Attendance
-
-            </h1>
-
-
-            <p>
-
-                Mark today's attendance or load a previous
-                register to correct a player's attendance.
-
-            </p>
-
+        <p class="register-info">
+            <strong id="selectedDateText">-</strong>,
+            <span id="registerStatus" class="register-status">not loaded</span>
+        </p>
+
+        <div class="table-wrap">
+            <table class="attendance-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Player</th>
+                        <th>Position</th>
+                        <th>Present</th>
+                        <th>Absent</th>
+                        <th>Excused</th>
+                        <th>Saved as</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceTable"></tbody>
+            </table>
         </div>
 
-
-
-        <!-- ======================================
-             ATTENDANCE CARD
-        ======================================= -->
-
-        <section class="attendance-card">
-
-
-            <!-- ==================================
-                 DATE TOOLBAR
-            =================================== -->
-
-            <div class="attendance-toolbar">
-
-
-                <!-- DATE -->
-
-                <div class="date-control">
-
-                    <label for="attendanceDate">
-
-                        <i class="fa-solid fa-calendar-days"></i>
-
-                        Attendance Date
-
-                    </label>
-
-
-                    <input
-                        type="date"
-                        id="attendanceDate"
-                    >
-
-                </div>
-
-
-                <!-- BUTTONS -->
-
-                <div class="toolbar-buttons">
-
-
-                    <button
-                        type="button"
-                        id="todayButton"
-                        class="toolbar-btn secondary-btn"
-                    >
-
-                        <i class="fa-solid fa-calendar-day"></i>
-
-                        Today
-
-                    </button>
-
-
-                    <button
-                        type="button"
-                        id="loadAttendance"
-                        class="toolbar-btn load-btn"
-                    >
-
-                        <i class="fa-solid fa-rotate"></i>
-
-                        Load Register
-
-                    </button>
-
-                </div>
-
-            </div>
-
-
-
-            <!-- ==================================
-                 REGISTER INFORMATION
-            =================================== -->
-
-            <div class="register-info">
-
-
-                <!-- DATE -->
-
-                <div>
-
-                    <span class="info-label">
-                        Register Date
-                    </span>
-
-                    <strong id="selectedDateText">
-                        -
-                    </strong>
-
-                </div>
-
-
-                <!-- STATUS -->
-
-                <div>
-
-                    <span class="info-label">
-                        Register Status
-                    </span>
-
-                    <strong
-                        id="registerStatus"
-                        class="register-status"
-                    >
-                        Not loaded
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-
-            <!-- ==================================
-                 SEARCH PLAYER
-            =================================== -->
-
-            <div class="search-box">
-
-                <i class="fa-solid fa-magnifying-glass"></i>
-
-                <input
-                    type="text"
-                    id="searchPlayer"
-                    placeholder="Search player by name, nickname or position..."
-                    autocomplete="off"
-                >
-
-            </div>
-
-
-
-            <!-- ==================================
-                 ATTENDANCE TABLE
-            =================================== -->
-
-            <div class="table-wrapper">
-
-                <table>
-
-
-                    <!-- TABLE HEADER -->
-
-                    <thead>
-
-                        <tr>
-
-                            <th>
-                                #
-                            </th>
-
-                            <th>
-                                Player
-                            </th>
-
-                            <th>
-                                Position
-                            </th>
-
-                            <th>
-                                Present
-                            </th>
-
-                            <th>
-                                Absent
-                            </th>
-
-                            <th>
-                                Excused
-                            </th>
-
-                            <th>
-                                Current Status
-                            </th>
-
-                            <th>
-                                Action
-                            </th>
-
-                        </tr>
-
-                    </thead>
-
-
-                    <!-- TABLE BODY -->
-
-                    <tbody id="attendanceTable">
-
-
-                        <!-- JS INSERTS PLAYERS HERE -->
-
-                        <tr class="loading-row">
-
-                            <td colspan="8">
-
-                                <i class="fa-solid fa-spinner fa-spin"></i>
-
-                                Loading players...
-
-                            </td>
-
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-
-
-            <!-- ==================================
-                 ATTENDANCE LEGEND
-            =================================== -->
-
-            <div class="attendance-legend">
-
-
-                <!-- PRESENT -->
-
-                <div class="legend-item">
-
-                    <span
-                        class="legend-dot present-dot"
-                    ></span>
-
-                    Present
-
-                </div>
-
-
-                <!-- ABSENT -->
-
-                <div class="legend-item">
-
-                    <span
-                        class="legend-dot absent-dot"
-                    ></span>
-
-                    Absent
-
-                </div>
-
-
-                <!-- EXCUSED -->
-
-                <div class="legend-item">
-
-                    <span
-                        class="legend-dot excused-dot"
-                    ></span>
-
-                    Excused
-
-                </div>
-
-            </div>
-
-
-
-            <!-- ==================================
-                 SAVE ATTENDANCE
-            =================================== -->
-
-            <button
-                id="saveAttendance"
-                type="button"
-            >
-
-                <i class="fa-solid fa-floppy-disk"></i>
-
-                Save Attendance Register
-
-            </button>
-
-
-        </section>
-
+        <div class="save-row">
+            <button type="button" id="saveAttendance">Save register</button>
+        </div>
     </main>
 
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>&copy; 2026 Mafori Football Club</span>
+            <span>Designed and developed by <strong>Jack Sathekge</strong></span>
+        </div>
+    </footer>
 
-
-    <!-- ==========================================
-         ATTENDANCE JAVASCRIPT
-    =========================================== -->
-
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="common.js"></script>
     <script src="attendance.js"></script>
-
-
 </body>
 
 </html>

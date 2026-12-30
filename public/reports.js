@@ -79,7 +79,6 @@ document.addEventListener(
             );
 
 
-
         /* ==========================================
            MONTH NAMES
         ========================================== */
@@ -100,7 +99,6 @@ document.addEventListener(
             "December"
 
         ];
-
 
 
         /* ==========================================
@@ -125,7 +123,6 @@ document.addEventListener(
                 today.getFullYear();
 
         }
-
 
 
         /* ==========================================
@@ -180,7 +177,6 @@ document.addEventListener(
         }
 
 
-
         /* ==========================================
            STATUS CLASS
         ========================================== */
@@ -194,7 +190,7 @@ document.addEventListener(
                 "Present"
             ) {
 
-                return "present";
+                return "status-present";
 
             }
 
@@ -204,7 +200,7 @@ document.addEventListener(
                 "Absent"
             ) {
 
-                return "absent";
+                return "status-absent";
 
             }
 
@@ -214,7 +210,7 @@ document.addEventListener(
                 "Excused"
             ) {
 
-                return "excused";
+                return "status-excused";
 
             }
 
@@ -222,7 +218,6 @@ document.addEventListener(
             return "";
 
         }
-
 
 
         /* ==========================================
@@ -263,7 +258,6 @@ document.addEventListener(
                 );
 
         }
-
 
 
         /* ==========================================
@@ -374,14 +368,14 @@ document.addEventListener(
                         "error",
 
                     title:
-                        "Download Failed",
+                        "Download failed",
 
                     text:
                         error.message ||
                         errorMessage,
 
                     confirmButtonText:
-                        "Okay",
+                        "OK",
 
                     confirmButtonColor:
                         "#ff7a00"
@@ -394,7 +388,6 @@ document.addEventListener(
             }
 
         }
-
 
 
         /* ==========================================
@@ -427,7 +420,7 @@ document.addEventListener(
                         "warning",
 
                     title:
-                        "Select a Month",
+                        "Select a month",
 
                     text:
                         "Please select a month.",
@@ -451,7 +444,7 @@ document.addEventListener(
                         "warning",
 
                     title:
-                        "Enter a Year",
+                        "Enter a year",
 
                     text:
                         "Please enter a year.",
@@ -475,7 +468,6 @@ document.addEventListener(
 
                 generateButton.innerHTML = `
 
-                    <i class="fa-solid fa-spinner fa-spin"></i>
 
                     Generating...
 
@@ -561,7 +553,6 @@ document.addEventListener(
                         : [];
 
 
-
                 /* ======================================
                    TOTAL PLAYERS
                 ====================================== */
@@ -572,7 +563,6 @@ document.addEventListener(
                         players.length;
 
                 }
-
 
 
                 /* ======================================
@@ -678,7 +668,6 @@ document.addEventListener(
                 }
 
 
-
                 /* ======================================
                    CLEAR TABLE
                 ====================================== */
@@ -692,7 +681,6 @@ document.addEventListener(
 
                 reportTable.innerHTML =
                     "";
-
 
 
                 /* ======================================
@@ -725,7 +713,6 @@ document.addEventListener(
                 }
 
 
-
                 /* ======================================
                    CREATE TABLE
                 ====================================== */
@@ -749,7 +736,6 @@ document.addEventListener(
                                         player.id
                                     )
                             );
-
 
 
                         /* ==================================
@@ -810,7 +796,6 @@ document.addEventListener(
                             return;
 
                         }
-
 
 
                         /* ==================================
@@ -874,7 +859,6 @@ document.addEventListener(
 
                                     }
                                 );
-
 
 
                         /* ==================================
@@ -1007,14 +991,14 @@ document.addEventListener(
                         "error",
 
                     title:
-                        "Unable to Generate Report",
+                        "Unable to generate report",
 
                     text:
                         error.message ||
                         "Something went wrong while generating the report.",
 
                     confirmButtonText:
-                        "Okay",
+                        "OK",
 
                     confirmButtonColor:
                         "#ff7a00"
@@ -1033,9 +1017,8 @@ document.addEventListener(
 
                     generateButton.innerHTML = `
 
-                        <i class="fa-solid fa-chart-line"></i>
 
-                        Generate Report
+                        Show report
 
                     `;
 
@@ -1044,7 +1027,6 @@ document.addEventListener(
             }
 
         }
-
 
 
         /* ==========================================
@@ -1059,7 +1041,6 @@ document.addEventListener(
             );
 
         }
-
 
 
         /* ==========================================
@@ -1096,7 +1077,7 @@ document.addEventListener(
                                 "warning",
 
                             title:
-                                "Select Month and Year",
+                                "Select month and year",
 
                             text:
                                 "Please select a month and year.",
@@ -1122,9 +1103,6 @@ document.addEventListener(
                     const confirmation =
                         await Swal.fire({
 
-                            icon:
-                                "question",
-
                             title:
                                 "Download PDF?",
 
@@ -1132,11 +1110,6 @@ document.addEventListener(
 
                                 <div class="report-download-popup">
 
-                                    <div class="report-download-icon pdf-icon">
-
-                                        <i class="fa-solid fa-file-pdf"></i>
-
-                                    </div>
 
                                     <p>
 
@@ -1164,7 +1137,7 @@ document.addEventListener(
                                 true,
 
                             confirmButtonText:
-                                '<i class="fa-solid fa-download"></i> Download PDF',
+                                "Download PDF",
 
                             cancelButtonText:
                                 "Cancel",
@@ -1200,7 +1173,6 @@ document.addEventListener(
 
                     downloadPDF.innerHTML = `
 
-                        <i class="fa-solid fa-spinner fa-spin"></i>
 
                         Downloading PDF...
 
@@ -1235,11 +1207,8 @@ document.addEventListener(
 
                         await Swal.fire({
 
-                            icon:
-                                "success",
-
                             title:
-                                "PDF Downloaded!",
+                                "PDF downloading",
 
                             html: `
 
@@ -1259,7 +1228,7 @@ document.addEventListener(
                                     <p>
 
                                         Your Mafori FC PDF attendance
-                                        report has been downloaded successfully.
+                                        report is downloading.
 
                                     </p>
 
@@ -1287,7 +1256,6 @@ document.addEventListener(
             );
 
         }
-
 
 
         /* ==========================================
@@ -1324,7 +1292,7 @@ document.addEventListener(
                                 "warning",
 
                             title:
-                                "Select Month and Year",
+                                "Select month and year",
 
                             text:
                                 "Please select a month and year.",
@@ -1350,9 +1318,6 @@ document.addEventListener(
                     const confirmation =
                         await Swal.fire({
 
-                            icon:
-                                "question",
-
                             title:
                                 "Download CSV?",
 
@@ -1360,11 +1325,6 @@ document.addEventListener(
 
                                 <div class="report-download-popup">
 
-                                    <div class="report-download-icon csv-icon">
-
-                                        <i class="fa-solid fa-file-csv"></i>
-
-                                    </div>
 
                                     <p>
 
@@ -1392,7 +1352,7 @@ document.addEventListener(
                                 true,
 
                             confirmButtonText:
-                                '<i class="fa-solid fa-download"></i> Download CSV',
+                                "Download CSV",
 
                             cancelButtonText:
                                 "Cancel",
@@ -1428,7 +1388,6 @@ document.addEventListener(
 
                     downloadCSV.innerHTML = `
 
-                        <i class="fa-solid fa-spinner fa-spin"></i>
 
                         Downloading...
 
@@ -1463,11 +1422,8 @@ document.addEventListener(
 
                         await Swal.fire({
 
-                            icon:
-                                "success",
-
                             title:
-                                "CSV Downloaded!",
+                                "CSV downloading",
 
                             html: `
 
@@ -1487,7 +1443,7 @@ document.addEventListener(
                                     <p>
 
                                         Your Mafori FC attendance CSV
-                                        has been downloaded successfully.
+                                        is downloading.
 
                                     </p>
 
@@ -1517,7 +1473,6 @@ document.addEventListener(
         }
 
 
-
         /* ==========================================
            AUTO LOAD CURRENT REPORT
         ========================================== */
@@ -1526,153 +1481,3 @@ document.addEventListener(
 
     }
 );
-
-
-
-/* ==========================================
-   LOGOUT
-========================================== */
-
-async function logout() {
-
-    const result =
-        await Swal.fire({
-
-            icon:
-                "question",
-
-            title:
-                "Logout from Mafori FC?",
-
-            html: `
-
-                <div class="reports-logout-popup">
-
-                    <div class="logout-ball">
-
-                        <i class="fa-solid fa-futbol"></i>
-
-                    </div>
-
-                    <p>
-
-                        Are you sure you want to logout
-                        from the Mafori FC Attendance Register?
-
-                    </p>
-
-                    <span>
-
-                        Your reports and attendance records
-                        are safely stored.
-
-                    </span>
-
-                </div>
-
-            `,
-
-            showCancelButton:
-                true,
-
-            confirmButtonText:
-                '<i class="fa-solid fa-right-from-bracket"></i> Yes, Logout',
-
-            cancelButtonText:
-                '<i class="fa-solid fa-xmark"></i> Stay Logged In',
-
-            confirmButtonColor:
-                "#ff7a00",
-
-            cancelButtonColor:
-                "#64748b",
-
-            reverseButtons:
-                true,
-
-            focusCancel:
-                true,
-
-            showClass: {
-
-                popup:
-                    "reports-popup-in"
-
-            },
-
-            hideClass: {
-
-                popup:
-                    "reports-popup-out"
-
-            }
-
-        });
-
-
-    if (
-        !result.isConfirmed
-    ) {
-
-        return;
-
-    }
-
-
-    Swal.fire({
-
-        title:
-            "Logging Out...",
-
-        html: `
-
-            <div class="reports-logout-loading">
-
-                <div class="logout-spinner-ball">
-
-                    <i class="fa-solid fa-futbol"></i>
-
-                </div>
-
-                <p>
-                    Signing you out of Mafori FC...
-                </p>
-
-            </div>
-
-        `,
-
-        showConfirmButton:
-            false,
-
-        allowOutsideClick:
-            false,
-
-        allowEscapeKey:
-            false,
-
-        timer:
-            1000
-
-    });
-
-
-    localStorage.removeItem(
-        "user"
-    );
-
-
-    sessionStorage.clear();
-
-
-    setTimeout(
-        () => {
-
-            window.location.href =
-                "login.html";
-
-        },
-        1000
-    );
-
-}

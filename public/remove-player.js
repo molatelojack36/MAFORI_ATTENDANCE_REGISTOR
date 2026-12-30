@@ -62,7 +62,6 @@ document.addEventListener(
                         class="empty-message"
                     >
 
-                        <i class="fa-solid fa-spinner fa-spin"></i>
 
                         Loading players...
 
@@ -206,7 +205,6 @@ document.addEventListener(
                             class="empty-message"
                         >
 
-                            <i class="fa-solid fa-triangle-exclamation"></i>
 
                             Unable to load players.
 
@@ -223,14 +221,14 @@ document.addEventListener(
                         "error",
 
                     title:
-                        "Unable to Load Players",
+                        "Unable to load players",
 
                     text:
                         error.message ||
                         "Could not load players from the database.",
 
                     confirmButtonText:
-                        "Okay",
+                        "OK",
 
                     confirmButtonColor:
                         "#ff7a00"
@@ -281,7 +279,6 @@ document.addEventListener(
                             class="empty-message"
                         >
 
-                            <i class="fa-solid fa-users-slash"></i>
 
                             No players found.
 
@@ -439,7 +436,6 @@ document.addEventListener(
                                 )}"
                             >
 
-                                <i class="fa-solid fa-trash"></i>
 
                                 Remove
 
@@ -662,13 +658,13 @@ document.addEventListener(
                             "error",
 
                         title:
-                            "Player Not Found",
+                            "Player not found",
 
                         text:
                             "The selected player could not be found.",
 
                         confirmButtonText:
-                            "Okay",
+                            "OK",
 
                         confirmButtonColor:
                             "#ff7a00"
@@ -694,17 +690,12 @@ document.addEventListener(
                     await Swal.fire({
 
                         title:
-                            "Remove Player?",
+                            "Remove this player?",
 
                         html: `
 
                             <div class="remove-player-popup">
 
-                                <div class="remove-player-icon">
-
-                                    <i class="fa-solid fa-user-minus"></i>
-
-                                </div>
 
                                 <p>
                                     You are about to remove
@@ -730,10 +721,10 @@ document.addEventListener(
                             true,
 
                         confirmButtonText:
-                            '<i class="fa-solid fa-trash"></i> Yes, Remove',
+                            "Yes, remove",
 
                         cancelButtonText:
-                            '<i class="fa-solid fa-xmark"></i> Cancel',
+                            "Cancel",
 
                         confirmButtonColor:
                             "#dc3545",
@@ -780,17 +771,12 @@ document.addEventListener(
                 Swal.fire({
 
                     title:
-                        "Removing Player...",
+                        "Removing player...",
 
                     html: `
 
                         <div class="remove-loading">
 
-                            <div class="remove-spinner">
-
-                                <i class="fa-solid fa-user-minus"></i>
-
-                            </div>
 
                             <p>
 
@@ -906,11 +892,8 @@ document.addEventListener(
 
                     await Swal.fire({
 
-                        icon:
-                            "success",
-
                         title:
-                            "Player Removed",
+                            "Player removed",
 
                         html: `
 
@@ -918,7 +901,6 @@ document.addEventListener(
 
                                 <div class="remove-success-name">
 
-                                    <i class="fa-solid fa-user-check"></i>
 
                                     ${escapeRemoveHtml(
                                         playerName
@@ -927,17 +909,9 @@ document.addEventListener(
                                 </div>
 
                                 <p>
-                                    The player has been removed successfully
+                                    The player has been removed
                                     from the Mafori FC register.
                                 </p>
-
-                                <span>
-
-                                    <i class="fa-solid fa-circle-check"></i>
-
-                                    Player Removed
-
-                                </span>
 
                             </div>
 
@@ -973,14 +947,14 @@ document.addEventListener(
                             "error",
 
                         title:
-                            "Unable to Remove Player",
+                            "Unable to remove player",
 
                         text:
                             error.message ||
                             "Something went wrong.",
 
                         confirmButtonText:
-                            "Okay",
+                            "OK",
 
                         confirmButtonColor:
                             "#ff7a00"
@@ -988,146 +962,6 @@ document.addEventListener(
                     });
 
                 }
-
-            };
-
-
-        /* ==========================================
-           LOGOUT
-        ========================================== */
-
-        window.logout =
-            async function () {
-
-                const result =
-                    await Swal.fire({
-
-                        title:
-                            "Logout from Mafori FC?",
-
-                        html: `
-
-                            <div class="remove-logout-popup">
-
-                                <div class="logout-ball">
-
-                                    <i class="fa-solid fa-futbol"></i>
-
-                                </div>
-
-                                <p>
-                                    Are you sure you want to logout
-                                    from the Mafori FC Attendance Register?
-                                </p>
-
-                                <span>
-                                    Your saved players and attendance records
-                                    will not be affected.
-                                </span>
-
-                            </div>
-
-                        `,
-
-                        showCancelButton:
-                            true,
-
-                        confirmButtonText:
-                            '<i class="fa-solid fa-right-from-bracket"></i> Yes, Logout',
-
-                        cancelButtonText:
-                            '<i class="fa-solid fa-xmark"></i> Stay Logged In',
-
-                        confirmButtonColor:
-                            "#ff7a00",
-
-                        cancelButtonColor:
-                            "#64748b",
-
-                        reverseButtons:
-                            true,
-
-                        focusCancel:
-                            true,
-
-                        showClass: {
-
-                            popup:
-                                "remove-popup-in"
-
-                        },
-
-                        hideClass: {
-
-                            popup:
-                                "remove-popup-out"
-
-                        }
-
-                    });
-
-
-                if (
-                    !result.isConfirmed
-                ) {
-
-                    return;
-
-                }
-
-
-                Swal.fire({
-
-                    title:
-                        "Logging Out...",
-
-                    html: `
-
-                        <div class="remove-logout-loading">
-
-                            <div class="logout-spinner-ball">
-
-                                <i class="fa-solid fa-futbol"></i>
-
-                            </div>
-
-                            <p>
-                                Signing you out of Mafori FC...
-                            </p>
-
-                        </div>
-
-                    `,
-
-                    showConfirmButton:
-                        false,
-
-                    allowOutsideClick:
-                        false,
-
-                    allowEscapeKey:
-                        false
-
-                });
-
-
-                localStorage.removeItem(
-                    "user"
-                );
-
-
-                sessionStorage.clear();
-
-
-                setTimeout(
-                    () => {
-
-                        window.location.href =
-                            "login.html";
-
-                    },
-                    1000
-                );
 
             };
 

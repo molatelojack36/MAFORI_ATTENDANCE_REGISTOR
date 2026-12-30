@@ -2,525 +2,107 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>
-        Mafori FC Reports
-    </title>
-
-
-    <!-- REPORTS CSS -->
-
-    <link
-        rel="stylesheet"
-        href="reports.css"
-    >
-
-
-    <!-- GOOGLE FONT -->
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
-
-
-    <!-- FONT AWESOME -->
-
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly report | Mafori FC</title>
+    <link rel="icon" href="crest.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 
 <body>
 
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" href="dashboard.html">
+                <img src="crest.png" alt="">
+                Mafori FC
+            </a>
+            <nav class="site-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="players.html">Players</a>
+                <a href="attendance.html">Attendance</a>
+                <a href="reports.html" class="active">Reports</a>
+                <a href="downloads.html">Downloads</a>
+                <a href="settings.html">Settings</a>
+                <a class="logout-link" href="#" onclick="logout(); return false;">Log out</a>
+            </nav>
+        </div>
+    </header>
 
-    <!-- ==========================================
-         SIDEBAR
-    =========================================== -->
-
-    <div class="sidebar">
-
-
-        <h2>
-            ⚽ MAFORI FC
-        </h2>
-
-
-        <ul>
-
-
-            <!-- DASHBOARD -->
-
-            <li
-                onclick="location.href='dashboard.html'"
-            >
-
-                <i class="fa-solid fa-house"></i>
-
-                Dashboard
-
-            </li>
-
-
-            <!-- PLAYERS -->
-
-            <li
-                onclick="location.href='players.html'"
-            >
-
-                <i class="fa-solid fa-users"></i>
-
-                Players
-
-            </li>
-
-
-            <!-- ATTENDANCE -->
-
-            <li
-                onclick="location.href='attendance.html'"
-            >
-
-                <i class="fa-solid fa-calendar-check"></i>
-
-                Attendance
-
-            </li>
-
-
-            <!-- REPORTS -->
-
-            <li class="active">
-
-                <i class="fa-solid fa-chart-column"></i>
-
-                Reports
-
-            </li>
-
-
-            <!-- DOWNLOADS -->
-
-            <li
-                onclick="location.href='downloads.html'"
-            >
-
-                <i class="fa-solid fa-download"></i>
-
-                Downloads
-
-            </li>
-
-
-            <!-- SETTINGS -->
-
-            <li
-                onclick="location.href='settings.html'"
-            >
-
-                <i class="fa-solid fa-gear"></i>
-
-                Settings
-
-            </li>
-
-
-            <!-- LOGOUT -->
-
-            <li
-                class="logout-menu-item"
-                onclick="logout()"
-            >
-
-                <i class="fa-solid fa-right-from-bracket"></i>
-
-                Logout
-
-            </li>
-
-
-        </ul>
-
-    </div>
-
-
-
-    <!-- ==========================================
-         MAIN CONTENT
-    =========================================== -->
-
-    <div class="main">
-
-
-        <!-- ======================================
-             HEADER
-        ======================================= -->
-
-        <header>
-
+    <div class="page-title">
+        <div class="wrap">
             <div>
-
-                <h1>
-                    Attendance Reports
-                </h1>
-
-                <p>
-                    Generate monthly Mafori FC attendance reports.
-                </p>
-
+                <h1>Monthly report</h1>
+                <p>Attendance for every training session in a month.</p>
             </div>
-
-        </header>
-
-
-
-        <!-- ======================================
-             FILTERS
-        ======================================= -->
-
-        <div class="filter-box">
-
-
-            <!-- MONTH -->
-
-            <div class="filter-group">
-
-                <label for="month">
-
-                    <i class="fa-solid fa-calendar"></i>
-
-                    Month
-
-                </label>
-
-
-                <select id="month">
-
-                    <option value="1">
-                        January
-                    </option>
-
-                    <option value="2">
-                        February
-                    </option>
-
-                    <option value="3">
-                        March
-                    </option>
-
-                    <option value="4">
-                        April
-                    </option>
-
-                    <option value="5">
-                        May
-                    </option>
-
-                    <option value="6">
-                        June
-                    </option>
-
-                    <option value="7">
-                        July
-                    </option>
-
-                    <option value="8">
-                        August
-                    </option>
-
-                    <option value="9">
-                        September
-                    </option>
-
-                    <option value="10">
-                        October
-                    </option>
-
-                    <option value="11">
-                        November
-                    </option>
-
-                    <option value="12">
-                        December
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <!-- YEAR -->
-
-            <div class="filter-group">
-
-                <label for="year">
-
-                    <i class="fa-solid fa-calendar-days"></i>
-
-                    Year
-
-                </label>
-
-
-                <input
-                    type="number"
-                    id="year"
-                    value="2026"
-                    min="2000"
-                    max="2100"
-                >
-
-            </div>
-
-
-            <!-- GENERATE -->
-
-            <button
-                id="generateReport"
-                type="button"
-            >
-
-                <i class="fa-solid fa-chart-line"></i>
-
-                Generate Report
-
-            </button>
-
         </div>
-
-
-
-        <!-- ======================================
-             STATISTICS
-        ======================================= -->
-
-        <div class="stats">
-
-
-            <div class="stat-card">
-
-                <div class="stat-icon">
-
-                    <i class="fa-solid fa-users"></i>
-
-                </div>
-
-                <h3>
-                    Total Players
-                </h3>
-
-                <h2 id="totalPlayers">
-                    0
-                </h2>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <div class="stat-icon present-stat">
-
-                    <i class="fa-solid fa-user-check"></i>
-
-                </div>
-
-                <h3>
-                    Present
-                </h3>
-
-                <h2 id="presentPlayers">
-                    0
-                </h2>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <div class="stat-icon absent-stat">
-
-                    <i class="fa-solid fa-user-xmark"></i>
-
-                </div>
-
-                <h3>
-                    Absent
-                </h3>
-
-                <h2 id="absentPlayers">
-                    0
-                </h2>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <div class="stat-icon excused-stat">
-
-                    <i class="fa-solid fa-user-clock"></i>
-
-                </div>
-
-                <h3>
-                    Excused
-                </h3>
-
-                <h2 id="excusedPlayers">
-                    0
-                </h2>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <div class="stat-icon">
-
-                    <i class="fa-solid fa-percent"></i>
-
-                </div>
-
-                <h3>
-                    Attendance Rate
-                </h3>
-
-                <h2 id="attendanceRate">
-                    0%
-                </h2>
-
-            </div>
-
-
-        </div>
-
-
-
-        <!-- ======================================
-             REPORT TABLE
-        ======================================= -->
-
-        <div class="table-container">
-
-            <table>
-
-
-                <thead>
-
-                    <tr>
-
-                        <th>
-                            #
-                        </th>
-
-                        <th>
-                            Player
-                        </th>
-
-                        <th>
-                            Position
-                        </th>
-
-                        <th>
-                            Status
-                        </th>
-
-                        <th>
-                            Training Date
-                        </th>
-
-                    </tr>
-
-                </thead>
-
-
-                <tbody id="reportTable">
-
-                    <tr>
-
-                        <td colspan="5">
-
-                            <i class="fa-solid fa-spinner fa-spin"></i>
-
-                            Loading report...
-
-                        </td>
-
-                    </tr>
-
-                </tbody>
-
-
-            </table>
-
-        </div>
-
-
-
-        <!-- ======================================
-             DOWNLOAD BUTTONS
-        ======================================= -->
-
-        <div class="buttons">
-
-
-            <button
-                id="downloadPDF"
-                type="button"
-            >
-
-                <i class="fa-solid fa-file-pdf"></i>
-
-                Download PDF
-
-            </button>
-
-
-            <button
-                id="downloadExcel"
-                type="button"
-            >
-
-                <i class="fa-solid fa-file-csv"></i>
-
-                Download CSV
-
-            </button>
-
-
-        </div>
-
-
     </div>
 
+    <main class="wrap">
+        <div class="toolbar">
+            <div class="field">
+                <label for="month">Month</label>
+                <select id="month">
+                    <option value="1">January</option>
+                    <option value="2">February</option>
+                    <option value="3">March</option>
+                    <option value="4">April</option>
+                    <option value="5">May</option>
+                    <option value="6">June</option>
+                    <option value="7">July</option>
+                    <option value="8">August</option>
+                    <option value="9">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="year">Year</label>
+                <input type="number" id="year" value="2026" min="2000" max="2100">
+            </div>
+            <button type="button" id="generateReport">Show report</button>
+            <button type="button" id="downloadPDF" class="button-plain">Download PDF</button>
+            <button type="button" id="downloadExcel" class="button-plain">Download CSV</button>
+        </div>
 
+        <dl class="totals">
+            <div><dt>Players</dt><dd id="totalPlayers">0</dd></div>
+            <div><dt>Present</dt><dd id="presentPlayers">0</dd></div>
+            <div><dt>Absent</dt><dd id="absentPlayers">0</dd></div>
+            <div><dt>Excused</dt><dd id="excusedPlayers">0</dd></div>
+            <div><dt>Attendance rate</dt><dd id="attendanceRate">0%</dd></div>
+        </dl>
 
-    <!-- ==========================================
-         SWEETALERT
-    =========================================== -->
+        <div class="table-wrap">
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Player</th>
+                        <th>Position</th>
+                        <th>Status</th>
+                        <th>Training date</th>
+                    </tr>
+                </thead>
+                <tbody id="reportTable"></tbody>
+            </table>
+        </div>
+    </main>
 
-    <script
-        src="https://cdn.jsdelivr.net/npm/sweetalert2@11"
-    ></script>
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>&copy; 2026 Mafori Football Club</span>
+            <span>Designed and developed by <strong>Jack Sathekge</strong></span>
+        </div>
+    </footer>
 
-
-    <!-- ==========================================
-         REPORTS JS
-    =========================================== -->
-
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="common.js"></script>
     <script src="reports.js"></script>
-
-
 </body>
 
 </html>

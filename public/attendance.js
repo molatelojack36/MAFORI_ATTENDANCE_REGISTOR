@@ -196,7 +196,7 @@ function updateRegisterStatus() {
     if (currentSessionExists) {
 
         registerStatus.textContent =
-            "Saved Register";
+            "saved";
 
         registerStatus.className =
             "register-status saved";
@@ -205,7 +205,7 @@ function updateRegisterStatus() {
     else {
 
         registerStatus.textContent =
-            "New / Not Saved";
+            "not saved yet";
 
         registerStatus.className =
             "register-status unsaved";
@@ -227,13 +227,13 @@ async function loadAttendanceRegister(date) {
 
             icon: "warning",
 
-            title: "Select a Date",
+            title: "Select a date",
 
             text:
                 "Please select an attendance date.",
 
             confirmButtonText:
-                "Okay",
+                "OK",
 
             confirmButtonColor:
                 "#ff9800"
@@ -265,7 +265,6 @@ async function loadAttendanceRegister(date) {
 
                 <td colspan="8">
 
-                    <i class="fa-solid fa-spinner fa-spin"></i>
 
                     Loading attendance register...
 
@@ -285,7 +284,6 @@ async function loadAttendanceRegister(date) {
 
         loadAttendanceButton.innerHTML = `
 
-            <i class="fa-solid fa-spinner fa-spin"></i>
 
             Loading...
 
@@ -401,13 +399,13 @@ async function loadAttendanceRegister(date) {
             icon: "error",
 
             title:
-                "Unable to Load Register",
+                "Unable to load register",
 
             text:
                 error.message,
 
             confirmButtonText:
-                "Okay",
+                "OK",
 
             confirmButtonColor:
                 "#ff9800"
@@ -424,9 +422,8 @@ async function loadAttendanceRegister(date) {
 
             loadAttendanceButton.innerHTML = `
 
-                <i class="fa-solid fa-rotate"></i>
 
-                Load Register
+                Open register
 
             `;
 
@@ -508,9 +505,14 @@ function renderPlayers(playerList) {
                 "";
 
 
+            const selected =
+                player.selected_status ||
+                status;
+
+
             const statusLabel =
                 status ||
-                "Not Marked";
+                "Not marked";
 
 
             const statusClass =
@@ -565,7 +567,7 @@ function renderPlayers(playerList) {
                         name="attendance_${player.id}"
                         value="Present"
                         ${
-                            status === "Present"
+                            selected === "Present"
                                 ? "checked"
                                 : ""
                         }
@@ -580,7 +582,7 @@ function renderPlayers(playerList) {
                         name="attendance_${player.id}"
                         value="Absent"
                         ${
-                            status === "Absent"
+                            selected === "Absent"
                                 ? "checked"
                                 : ""
                         }
@@ -595,7 +597,7 @@ function renderPlayers(playerList) {
                         name="attendance_${player.id}"
                         value="Excused"
                         ${
-                            status === "Excused"
+                            selected === "Excused"
                                 ? "checked"
                                 : ""
                         }
@@ -626,7 +628,6 @@ function renderPlayers(playerList) {
                         data-player-id="${player.id}"
                     >
 
-                        <i class="fa-solid fa-pen"></i>
 
                         Edit
 
@@ -693,17 +694,75 @@ function attachEditButtons() {
 
 function getSelectedStatus(playerId) {
 
-    const selected =
-        document.querySelector(
-
-            `input[name="attendance_${playerId}"]:checked`
-
+    const player =
+        players.find(
+            item =>
+                Number(item.id) ===
+                Number(playerId)
         );
 
 
-    return selected
-        ? selected.value
-        : null;
+    if (!player) {
+
+        return null;
+
+    }
+
+
+    return (
+        player.selected_status ||
+        player.attendance_status ||
+        null
+    );
+
+}
+
+
+/* ==========================================
+   REMEMBER MARKS WHILE SEARCHING
+
+   Searching redraws the table, so each choice
+   is kept on the player until it is saved.
+========================================== */
+
+if (attendanceTable) {
+
+    attendanceTable.addEventListener(
+        "change",
+        event => {
+
+            if (event.target.type !== "radio") {
+
+                return;
+
+            }
+
+
+            const playerId =
+                Number(
+                    event.target.name.replace(
+                        "attendance_",
+                        ""
+                    )
+                );
+
+
+            const player =
+                players.find(
+                    item =>
+                        Number(item.id) === playerId
+                );
+
+
+            if (player) {
+
+                player.selected_status =
+                    event.target.value;
+
+            }
+
+        }
+    );
 
 }
 
@@ -734,7 +793,7 @@ async function editPlayerAttendance(playerId) {
             icon: "warning",
 
             title:
-                "Register Date Required",
+                "Register date required",
 
             text:
                 "Please select and load an attendance date first.",
@@ -765,33 +824,20 @@ async function editPlayerAttendance(playerId) {
     const result =
         await Swal.fire({
 
-            icon:
-                "question",
-
             title:
-                "Edit Attendance",
+                "Change attendance",
 
             html: `
 
                 <div class="attendance-edit-popup">
 
-                    <p
-                        style="
-                            margin-bottom:6px;
-                            color:#64748b;
-                        "
-                    >
+                    <p>
                         Update attendance for
                     </p>
 
                     <p>
 
-                        <strong
-                            style="
-                                color:#0b1f3a;
-                                font-size:18px;
-                            "
-                        >
+                        <strong>
 
                             ${escapeHtml(
                                 playerName
@@ -801,16 +847,8 @@ async function editPlayerAttendance(playerId) {
 
                     </p>
 
-                    <div
-                        style="
-                            margin-top:10px;
-                            margin-bottom:14px;
-                            color:#ff7a00;
-                            font-weight:600;
-                        "
-                    >
+                    <div>
 
-                        <i class="fa-solid fa-calendar-day"></i>
 
                         ${escapeHtml(
                             formatDate(
@@ -882,7 +920,7 @@ async function editPlayerAttendance(playerId) {
                 true,
 
             confirmButtonText:
-                '<i class="fa-solid fa-check"></i> Update Attendance',
+                "Update attendance",
 
             cancelButtonText:
                 "Cancel",
@@ -955,13 +993,12 @@ async function updatePlayerAttendance(
     Swal.fire({
 
         title:
-            "Updating Attendance",
+            "Updating attendance",
 
         html: `
 
             <div class="logout-loading">
 
-                <i class="fa-solid fa-spinner fa-spin"></i>
 
                 <p>
                     Updating ${escapeHtml(
@@ -1064,6 +1101,10 @@ async function updatePlayerAttendance(
             newStatus;
 
 
+        player.selected_status =
+            newStatus;
+
+
         currentSessionExists =
             true;
 
@@ -1105,11 +1146,8 @@ async function updatePlayerAttendance(
 
         await Swal.fire({
 
-            icon:
-                "success",
-
             title:
-                "Attendance Updated!",
+                "Attendance updated",
 
             html: `
 
@@ -1117,7 +1155,6 @@ async function updatePlayerAttendance(
 
                     <div class="success-date">
 
-                        <i class="fa-solid fa-user-check"></i>
 
                         ${escapeHtml(
                             playerName
@@ -1178,7 +1215,7 @@ async function updatePlayerAttendance(
                 "error",
 
             title:
-                "Update Failed",
+                "Update failed",
 
             text:
                 error.message,
@@ -1207,7 +1244,7 @@ async function saveFullRegister() {
                 "warning",
 
             title:
-                "Select Attendance Date",
+                "Select attendance date",
 
             text:
                 "Please select an attendance date.",
@@ -1245,7 +1282,7 @@ async function saveFullRegister() {
                 "info",
 
             title:
-                "Previous Register",
+                "This is an earlier register",
 
             text:
                 "Use the Edit button beside a player to correct a previous attendance register.",
@@ -1332,7 +1369,7 @@ async function saveFullRegister() {
                 "warning",
 
             title:
-                "Attendance Incomplete",
+                "Some players are not marked",
 
             html: `
 
@@ -1352,7 +1389,7 @@ async function saveFullRegister() {
             `,
 
             confirmButtonText:
-                "Okay",
+                "OK",
 
             confirmButtonColor:
                 "#ff9800"
@@ -1400,11 +1437,8 @@ async function saveFullRegister() {
     const confirmation =
         await Swal.fire({
 
-            icon:
-                "question",
-
             title:
-                "Save Attendance Register?",
+                "Save this register?",
 
             html: `
 
@@ -1412,7 +1446,6 @@ async function saveFullRegister() {
 
                     <div class="success-date">
 
-                        <i class="fa-solid fa-calendar-check"></i>
 
                         ${escapeHtml(
                             formatDate(
@@ -1422,61 +1455,21 @@ async function saveFullRegister() {
 
                     </div>
 
-                    <p
-                        style="
-                            margin-top:15px;
-                            margin-bottom:15px;
-                            color:#64748b;
-                        "
-                    >
+                    <p>
                         Please confirm today's attendance.
                     </p>
 
-                    <div
-                        style="
-                            display:flex;
-                            justify-content:center;
-                            gap:10px;
-                            flex-wrap:wrap;
-                        "
-                    >
+                    <div class="counts">
 
-                        <span
-                            style="
-                                padding:7px 12px;
-                                border-radius:20px;
-                                background:#eaf8ef;
-                                color:#20863d;
-                                font-size:12px;
-                                font-weight:600;
-                            "
-                        >
+                        <span>
                             Present: ${presentCount}
                         </span>
 
-                        <span
-                            style="
-                                padding:7px 12px;
-                                border-radius:20px;
-                                background:#fdeaea;
-                                color:#c62828;
-                                font-size:12px;
-                                font-weight:600;
-                            "
-                        >
+                        <span>
                             Absent: ${absentCount}
                         </span>
 
-                        <span
-                            style="
-                                padding:7px 12px;
-                                border-radius:20px;
-                                background:#fff3df;
-                                color:#d97706;
-                                font-size:12px;
-                                font-weight:600;
-                            "
-                        >
+                        <span>
                             Excused: ${excusedCount}
                         </span>
 
@@ -1490,7 +1483,7 @@ async function saveFullRegister() {
                 true,
 
             confirmButtonText:
-                '<i class="fa-solid fa-floppy-disk"></i> Save Register',
+                "Save register",
 
             cancelButtonText:
                 "Cancel",
@@ -1525,7 +1518,6 @@ async function saveFullRegister() {
 
         saveAttendanceButton.innerHTML = `
 
-            <i class="fa-solid fa-spinner fa-spin"></i>
 
             Saving Attendance...
 
@@ -1634,11 +1626,8 @@ async function saveFullRegister() {
 
         await Swal.fire({
 
-            icon:
-                "success",
-
             title:
-                "Attendance Saved Successfully!",
+                "Register saved",
 
             html: `
 
@@ -1646,7 +1635,6 @@ async function saveFullRegister() {
 
                     <div class="success-date">
 
-                        <i class="fa-solid fa-calendar-check"></i>
 
                         ${escapeHtml(
                             formatDate(
@@ -1659,69 +1647,22 @@ async function saveFullRegister() {
                     <p>
 
                         The Mafori FC attendance register
-                        has been saved successfully.
+                        has been saved.
 
                     </p>
 
-                    <div
-                        style="
-                            display:flex;
-                            justify-content:center;
-                            gap:8px;
-                            flex-wrap:wrap;
-                            margin-top:15px;
-                        "
-                    >
+                    <div class="counts">
 
-                        <span
-                            style="
-                                background:#eaf8ef;
-                                color:#20863d;
-                                padding:7px 11px;
-                                border-radius:20px;
-                                font-size:12px;
-                                font-weight:600;
-                            "
-                        >
+                        <span>
                             ${presentCount} Present
                         </span>
 
-                        <span
-                            style="
-                                background:#fdeaea;
-                                color:#c62828;
-                                padding:7px 11px;
-                                border-radius:20px;
-                                font-size:12px;
-                                font-weight:600;
-                            "
-                        >
+                        <span>
                             ${absentCount} Absent
                         </span>
 
-                        <span
-                            style="
-                                background:#fff3df;
-                                color:#d97706;
-                                padding:7px 11px;
-                                border-radius:20px;
-                                font-size:12px;
-                                font-weight:600;
-                            "
-                        >
-                            ${excusedCount} Excused
-                        </span>
-
-                    </div>
-
-                    <div class="success-summary">
-
                         <span>
-
-                            <i class="fa-solid fa-circle-check"></i>
-
-                            Register Updated
-
+                            ${excusedCount} Excused
                         </span>
 
                     </div>
@@ -1773,13 +1714,13 @@ async function saveFullRegister() {
                 "error",
 
             title:
-                "Unable to Save",
+                "Unable to save",
 
             text:
                 error.message,
 
             confirmButtonText:
-                "Okay",
+                "OK",
 
             confirmButtonColor:
                 "#ff9800"
@@ -1796,9 +1737,8 @@ async function saveFullRegister() {
 
             saveAttendanceButton.innerHTML = `
 
-                <i class="fa-solid fa-floppy-disk"></i>
 
-                Save Attendance Register
+                Save register
 
             `;
 
@@ -1865,151 +1805,6 @@ function filterPlayers() {
 
     renderPlayers(
         filtered
-    );
-
-}
-
-
-/* ==========================================
-   POLISHED LOGOUT
-========================================== */
-
-async function logout() {
-
-    const result =
-        await Swal.fire({
-
-            icon:
-                "question",
-
-            title:
-                "Logout from Mafori FC?",
-
-            html: `
-
-                <div class="logout-popup-content">
-
-                    <p>
-                        Are you sure you want to logout
-                        from the Attendance Register?
-                    </p>
-
-                    <span>
-                        Your saved attendance records
-                        will not be affected.
-                    </span>
-
-                </div>
-
-            `,
-
-            showCancelButton:
-                true,
-
-            confirmButtonText:
-                '<i class="fa-solid fa-right-from-bracket"></i> Yes, Logout',
-
-            cancelButtonText:
-                '<i class="fa-solid fa-xmark"></i> Stay Logged In',
-
-            confirmButtonColor:
-                "#ff6f00",
-
-            cancelButtonColor:
-                "#64748b",
-
-            reverseButtons:
-                true,
-
-            focusCancel:
-                true,
-
-            showClass: {
-
-                popup:
-                    "swal2-show logout-popup-in"
-
-            },
-
-            hideClass: {
-
-                popup:
-                    "swal2-hide logout-popup-out"
-
-            }
-
-        });
-
-
-    if (
-        !result.isConfirmed
-    ) {
-        return;
-    }
-
-
-    /* ======================================
-       LOGGING OUT POPUP
-    ====================================== */
-
-    Swal.fire({
-
-        title:
-            "Logging Out...",
-
-        html: `
-
-            <div class="logout-loading">
-
-                <i class="fa-solid fa-futbol fa-spin"></i>
-
-                <p>
-                    See you soon!
-                </p>
-
-            </div>
-
-        `,
-
-        showConfirmButton:
-            false,
-
-        allowOutsideClick:
-            false,
-
-        allowEscapeKey:
-            false,
-
-        timer:
-            900
-
-    });
-
-
-    /* ======================================
-       CLEAR LOGIN DATA
-    ====================================== */
-
-    localStorage.removeItem(
-        "user"
-    );
-
-
-    sessionStorage.clear();
-
-
-    /* ======================================
-       REDIRECT
-    ====================================== */
-
-    setTimeout(
-        () => {
-
-            window.location.href =
-                "login.html";
-
-        },
-        900
     );
 
 }

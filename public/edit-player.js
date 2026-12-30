@@ -48,13 +48,13 @@ async function loadPlayer() {
                 "error",
 
             title:
-                "Player Not Found",
+                "Player not found",
 
             text:
                 "No player ID was provided.",
 
             confirmButtonText:
-                "Back to Players",
+                "Back to players",
 
             confirmButtonColor:
                 "#ff7a00"
@@ -158,13 +158,13 @@ async function loadPlayer() {
                 "error",
 
             title:
-                "Unable to Load Player",
+                "Unable to load player",
 
             text:
                 error.message,
 
             confirmButtonText:
-                "Back to Players",
+                "Back to players",
 
             confirmButtonColor:
                 "#ff7a00"
@@ -259,13 +259,13 @@ if (editPlayerForm) {
                         "warning",
 
                     title:
-                        "Missing Information",
+                        "Missing information",
 
                     text:
                         "Please enter the player's first name, last name and position.",
 
                     confirmButtonText:
-                        "Okay",
+                        "OK",
 
                     confirmButtonColor:
                         "#ff7a00"
@@ -289,21 +289,13 @@ if (editPlayerForm) {
             const confirmation =
                 await Swal.fire({
 
-                    icon:
-                        "question",
-
                     title:
-                        "Update Player?",
+                        "Save these changes?",
 
                     html: `
 
                         <div class="edit-confirm-popup">
 
-                            <div class="edit-player-icon">
-
-                                <i class="fa-solid fa-user-pen"></i>
-
-                            </div>
 
                             <p>
                                 You are about to update
@@ -329,7 +321,7 @@ if (editPlayerForm) {
                         true,
 
                     confirmButtonText:
-                        '<i class="fa-solid fa-check"></i> Update Player',
+                        "Update player",
 
                     cancelButtonText:
                         "Cancel",
@@ -369,7 +361,6 @@ if (editPlayerForm) {
 
                 updateButton.innerHTML = `
 
-                    <i class="fa-solid fa-spinner fa-spin"></i>
 
                     Updating Player...
 
@@ -432,11 +423,8 @@ if (editPlayerForm) {
 
                 await Swal.fire({
 
-                    icon:
-                        "success",
-
                     title:
-                        "Player Updated!",
+                        "Player updated",
 
                     html: `
 
@@ -444,7 +432,6 @@ if (editPlayerForm) {
 
                             <div class="edit-success-name">
 
-                                <i class="fa-solid fa-user-check"></i>
 
                                 ${escapeEditHtml(
                                     playerName
@@ -455,17 +442,9 @@ if (editPlayerForm) {
                             <p>
 
                                 The player's information
-                                has been updated successfully.
+                                has been updated.
 
                             </p>
-
-                            <span>
-
-                                <i class="fa-solid fa-circle-check"></i>
-
-                                Changes Saved
-
-                            </span>
 
                         </div>
 
@@ -505,13 +484,13 @@ if (editPlayerForm) {
                         "error",
 
                     title:
-                        "Update Failed",
+                        "Update failed",
 
                     text:
                         error.message,
 
                     confirmButtonText:
-                        "Try Again",
+                        "Try again",
 
                     confirmButtonColor:
                         "#ff7a00"
@@ -536,141 +515,6 @@ if (editPlayerForm) {
             }
 
         }
-    );
-
-}
-
-
-/* ==========================================
-   LOGOUT
-========================================== */
-
-async function logout() {
-
-    const result =
-        await Swal.fire({
-
-            icon:
-                "question",
-
-            title:
-                "Logout from Mafori FC?",
-
-            html: `
-
-                <div class="edit-logout-popup">
-
-                    <div class="logout-ball">
-
-                        <i class="fa-solid fa-futbol"></i>
-
-                    </div>
-
-                    <p>
-
-                        Are you sure you want to logout
-                        from the Mafori FC Attendance Register?
-
-                    </p>
-
-                    <span>
-
-                        Your saved player information
-                        will not be affected.
-
-                    </span>
-
-                </div>
-
-            `,
-
-            showCancelButton:
-                true,
-
-            confirmButtonText:
-                '<i class="fa-solid fa-right-from-bracket"></i> Yes, Logout',
-
-            cancelButtonText:
-                '<i class="fa-solid fa-xmark"></i> Stay Logged In',
-
-            confirmButtonColor:
-                "#ff7a00",
-
-            cancelButtonColor:
-                "#64748b",
-
-            reverseButtons:
-                true,
-
-            focusCancel:
-                true
-
-        });
-
-
-    if (
-        !result.isConfirmed
-    ) {
-
-        return;
-
-    }
-
-
-    Swal.fire({
-
-        title:
-            "Logging Out...",
-
-        html: `
-
-            <div class="edit-logout-loading">
-
-                <div class="logout-spinner-ball">
-
-                    <i class="fa-solid fa-futbol"></i>
-
-                </div>
-
-                <p>
-                    See you soon!
-                </p>
-
-            </div>
-
-        `,
-
-        showConfirmButton:
-            false,
-
-        allowOutsideClick:
-            false,
-
-        allowEscapeKey:
-            false,
-
-        timer:
-            900
-
-    });
-
-
-    localStorage.removeItem(
-        "user"
-    );
-
-
-    sessionStorage.clear();
-
-
-    setTimeout(
-        () => {
-
-            window.location.href =
-                "login.html";
-
-        },
-        900
     );
 
 }

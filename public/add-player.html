@@ -2,316 +2,100 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Add Player | Mafori FC</title>
-
-    <!-- Poppins Font -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-    <!-- Add Player CSS -->
-    <link rel="stylesheet"
-          href="add-player.css">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a player | Mafori FC</title>
+    <link rel="icon" href="crest.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 
 <body>
 
-
-    <!-- ==========================================
-         SIDEBAR
-    =========================================== -->
-
-    <div class="sidebar">
-
-        <div class="logo">
-
-            <i class="fa-solid fa-futbol"></i>
-
-            <h2>MAFORI FC</h2>
-
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" href="dashboard.html">
+                <img src="crest.png" alt="">
+                Mafori FC
+            </a>
+            <nav class="site-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="players.html" class="active">Players</a>
+                <a href="attendance.html">Attendance</a>
+                <a href="reports.html">Reports</a>
+                <a href="downloads.html">Downloads</a>
+                <a href="settings.html">Settings</a>
+                <a class="logout-link" href="#" onclick="logout(); return false;">Log out</a>
+            </nav>
         </div>
+    </header>
 
-
-        <ul>
-
-            <li>
-                <a href="dashboard.html">
-
-                    <i class="fa-solid fa-house"></i>
-
-                    Dashboard
-
-                </a>
-            </li>
-
-
-            <li>
-                <a href="players.html">
-
-                    <i class="fa-solid fa-users"></i>
-
-                    Players
-
-                </a>
-            </li>
-
-
-            <li>
-                <a href="attendance.html">
-
-                    <i class="fa-solid fa-calendar-check"></i>
-
-                    Attendance
-
-                </a>
-            </li>
-
-
-            <li>
-                <a href="reports.html">
-
-                    <i class="fa-solid fa-chart-column"></i>
-
-                    Reports
-
-                </a>
-            </li>
-
-
-            <li>
-                <a href="#" onclick="logout(); return false;">
-
-                    <i class="fa-solid fa-right-from-bracket"></i>
-
-                    Logout
-
-                </a>
-            </li>
-
-        </ul>
-
+    <div class="page-title">
+        <div class="wrap">
+            <div>
+                <h1>Add a player</h1>
+                <p>Register a new Mafori FC player.</p>
+            </div>
+        </div>
     </div>
 
-
-
-    <!-- ==========================================
-         MAIN CONTENT
-    =========================================== -->
-
-    <div class="main-content">
-
-
-        <!-- ======================================
-             BACK TO PLAYERS
-        ======================================= -->
-
-        <div class="back-button-container">
-
-            <button
-                type="button"
-                class="back-button"
-                onclick="location.href='players.html'">
-
-                <i class="fa-solid fa-arrow-left"></i>
-
-                Back to Players
-
-            </button>
-
-        </div>
-
-
-
-        <!-- ======================================
-             PAGE HEADER
-        ======================================= -->
-
-        <h1>
-            Add New Player
-        </h1>
-
-        <p>
-            Register a new Mafori FC Player.
-        </p>
-
-
-
-        <!-- ======================================
-             PLAYER FORM
-        ======================================= -->
-
-        <form id="playerForm">
-
-
-            <!-- FIRST NAME -->
-
-            <div class="input-group">
-
-                <label for="first_name">
-                    First Name(Surname)
-                </label>
-
-                <input
-                    type="text"
-                    id="first_name"
-                    required>
-
+    <main class="wrap">
+        <form id="playerForm" class="form">
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="first_name">Surname</label>
+                    <input type="text" id="first_name" autocomplete="off" required>
+                </div>
+                <div class="input-group">
+                    <label for="last_name">First name</label>
+                    <input type="text" id="last_name" autocomplete="off" required>
+                </div>
+                <div class="input-group">
+                    <label for="nickname">Nickname (optional)</label>
+                    <input type="text" id="nickname" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="date_of_birth">Date of birth</label>
+                    <input type="date" id="date_of_birth" required>
+                </div>
+                <div class="input-group">
+                    <label for="position">Position</label>
+                    <select id="position" required>
+                        <option value="">Choose position</option>
+                        <option value="Goalkeeper">Goalkeeper</option>
+                        <option value="Defender">Defender</option>
+                        <option value="Midfielder">Midfielder</option>
+                        <option value="Forward">Forward</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="status">Status</label>
+                    <select id="status">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
             </div>
 
-
-
-            <!-- LAST NAME -->
-
-            <div class="input-group">
-
-                <label for="last_name">
-                    Last Name
-                </label>
-
-                <input
-                    type="text"
-                    id="last_name"
-                    required>
-
+            <div class="button-row">
+                <button type="submit">Add player</button>
+                <a class="button button-plain" href="view-players.html">Cancel</a>
             </div>
-
-
-
-            <!-- NICKNAME -->
-
-            <div class="input-group">
-
-                <label for="nickname">
-                    Nickname (Optional)
-                </label>
-
-                <input
-                    type="text"
-                    id="nickname">
-
-            </div>
-
-
-
-            <!-- POSITION -->
-
-            <div class="input-group">
-
-                <label for="position">
-                    Position
-                </label>
-
-                <select
-                    id="position"
-                    required>
-
-                    <option value="">
-                        Choose Position
-                    </option>
-
-                    <option value="Goalkeeper">
-                        Goalkeeper
-                    </option>
-
-                    <option value="Defender">
-                        Defender
-                    </option>
-
-                    <option value="Midfielder">
-                        Midfielder
-                    </option>
-
-                    <option value="Forward">
-                        Forward
-                    </option>
-
-                </select>
-
-            </div>
-
-
-
-            <!-- DATE OF BIRTH -->
-
-            <div class="input-group">
-
-                <label for="date_of_birth">
-                    Date of Birth
-                </label>
-
-                <input
-                    type="date"
-                    id="date_of_birth"
-                    required>
-
-            </div>
-
-
-
-            <!-- STATUS -->
-
-            <div class="input-group">
-
-                <label for="status">
-                    Status
-                </label>
-
-                <select id="status">
-
-                    <option value="Active">
-                        Active
-                    </option>
-
-                    <option value="Inactive">
-                        Inactive
-                    </option>
-
-                </select>
-
-            </div>
-
-
-
-            <!-- SAVE BUTTON -->
-
-            <button
-                type="submit">
-
-                <i class="fa-solid fa-user-plus"></i>
-
-                Save Player
-
-            </button>
-
-
         </form>
+    </main>
 
-
-    </div>
-
-
-
-    <!-- ==========================================
-         JAVASCRIPT
-    =========================================== -->
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>&copy; 2026 Mafori Football Club</span>
+            <span>Designed and developed by <strong>Jack Sathekge</strong></span>
+        </div>
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="common.js"></script>
     <script src="add-player.js"></script>
-
-
 </body>
 
 </html>

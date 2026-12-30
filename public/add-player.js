@@ -97,13 +97,13 @@ document.addEventListener(
                             "warning",
 
                         title:
-                            "Missing Information",
+                            "Missing information",
 
                         text:
                             "Please enter the player's first name, last name and position.",
 
                         confirmButtonText:
-                            "Okay",
+                            "OK",
 
                         confirmButtonColor:
                             "#ff7a00"
@@ -123,11 +123,8 @@ document.addEventListener(
                 const confirmation =
                     await Swal.fire({
 
-                        icon:
-                            "question",
-
                         title:
-                            "Add Player?",
+                            "Add this player?",
 
                         html: `
 
@@ -135,12 +132,7 @@ document.addEventListener(
                                 You are about to add
                             </p>
 
-                            <strong
-                                style="
-                                    color:#0b1f3a;
-                                    font-size:18px;
-                                "
-                            >
+                            <strong>
                                 ${escapePlayerHtml(
                                     player.first_name
                                 )}
@@ -149,12 +141,7 @@ document.addEventListener(
                                 )}
                             </strong>
 
-                            <p
-                                style="
-                                    margin-top:8px;
-                                    color:#64748b;
-                                "
-                            >
+                            <p>
                                 ${escapePlayerHtml(
                                     player.position
                                 )}
@@ -166,7 +153,7 @@ document.addEventListener(
                             true,
 
                         confirmButtonText:
-                            "Yes, Add Player",
+                            "Yes, add player",
 
                         cancelButtonText:
                             "Cancel",
@@ -207,7 +194,6 @@ document.addEventListener(
 
                     submitButton.innerHTML = `
 
-                        <i class="fa-solid fa-spinner fa-spin"></i>
 
                         Adding Player...
 
@@ -264,14 +250,14 @@ document.addEventListener(
                                 "error",
 
                             title:
-                                "Unable to Add Player",
+                                "Unable to add player",
 
                             text:
                                 result.message ||
                                 "Something went wrong while adding the player.",
 
                             confirmButtonText:
-                                "Try Again",
+                                "Try again",
 
                             confirmButtonColor:
                                 "#ff7a00"
@@ -290,19 +276,12 @@ document.addEventListener(
 
                     await Swal.fire({
 
-                        icon:
-                            "success",
-
                         title:
-                            "Player Added!",
+                            "Player added",
 
                         html: `
 
-                            <p
-                                style="
-                                    margin-bottom:8px;
-                                "
-                            >
+                            <p>
                                 <strong>
                                     ${escapePlayerHtml(
                                         player.first_name
@@ -314,7 +293,7 @@ document.addEventListener(
                             </p>
 
                             <p>
-                                has been added successfully to the Mafori FC squad.
+                                has been added to the squad.
                             </p>
 
                         `,
@@ -352,13 +331,13 @@ document.addEventListener(
                             "error",
 
                         title:
-                            "Connection Error",
+                            "Connection error",
 
                         text:
                             "Unable to connect to the server.",
 
                         confirmButtonText:
-                            "Okay",
+                            "OK",
 
                         confirmButtonColor:
                             "#ff7a00"
@@ -387,110 +366,6 @@ document.addEventListener(
 
     }
 );
-
-
-/* ==========================================
-   LOGOUT
-========================================== */
-
-async function logout() {
-
-    const result =
-        await Swal.fire({
-
-            icon:
-                "question",
-
-            title:
-                "Logout?",
-
-            text:
-                "Are you sure you want to logout from the Mafori FC Attendance Register?",
-
-            showCancelButton:
-                true,
-
-            confirmButtonText:
-                "Yes, Logout",
-
-            cancelButtonText:
-                "Stay Logged In",
-
-            confirmButtonColor:
-                "#ff7a00",
-
-            cancelButtonColor:
-                "#64748b",
-
-            reverseButtons:
-                true
-
-        });
-
-
-    if (
-        !result.isConfirmed
-    ) {
-
-        return;
-
-    }
-
-
-    /* =====================================
-       LOGGING OUT POPUP
-    ===================================== */
-
-    Swal.fire({
-
-        title:
-            "Logging Out...",
-
-        text:
-            "Please wait.",
-
-        allowOutsideClick:
-            false,
-
-        allowEscapeKey:
-            false,
-
-        showConfirmButton:
-            false,
-
-        didOpen:
-            () => {
-
-                Swal.showLoading();
-
-            }
-
-    });
-
-
-    /* =====================================
-       CLEAR SESSION
-    ===================================== */
-
-    localStorage.removeItem(
-        "user"
-    );
-
-
-    sessionStorage.clear();
-
-
-    setTimeout(
-        () => {
-
-            window.location.href =
-                "login.html";
-
-        },
-        700
-    );
-
-}
 
 
 /* ==========================================

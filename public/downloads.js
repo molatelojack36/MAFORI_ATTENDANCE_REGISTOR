@@ -5,157 +5,6 @@
 
 
 /* ==========================================
-   POLISHED LOGOUT
-========================================== */
-
-async function logout() {
-
-    const result =
-        await Swal.fire({
-
-            icon:
-                "question",
-
-            title:
-                "Logout from Mafori FC?",
-
-            html: `
-
-                <div class="downloads-logout-content">
-
-                    <div class="logout-ball">
-
-                        <i class="fa-solid fa-futbol"></i>
-
-                    </div>
-
-                    <p>
-
-                        Are you sure you want to logout
-                        from the Attendance Register?
-
-                    </p>
-
-                    <span>
-
-                        Your saved attendance records and
-                        downloaded reports will not be affected.
-
-                    </span>
-
-                </div>
-
-            `,
-
-            showCancelButton:
-                true,
-
-            confirmButtonText:
-                '<i class="fa-solid fa-right-from-bracket"></i> Yes, Logout',
-
-            cancelButtonText:
-                '<i class="fa-solid fa-xmark"></i> Stay Logged In',
-
-            confirmButtonColor:
-                "#ff7a00",
-
-            cancelButtonColor:
-                "#64748b",
-
-            reverseButtons:
-                true,
-
-            focusCancel:
-                true,
-
-            showClass: {
-
-                popup:
-                    "downloads-popup-in"
-
-            },
-
-            hideClass: {
-
-                popup:
-                    "downloads-popup-out"
-
-            }
-
-        });
-
-
-    if (
-        !result.isConfirmed
-    ) {
-
-        return;
-
-    }
-
-
-    Swal.fire({
-
-        title:
-            "Logging Out...",
-
-        html: `
-
-            <div class="downloads-logout-loading">
-
-                <div class="logout-spinner-ball">
-
-                    <i class="fa-solid fa-futbol"></i>
-
-                </div>
-
-                <p>
-
-                    Signing you out of Mafori FC...
-
-                </p>
-
-            </div>
-
-        `,
-
-        showConfirmButton:
-            false,
-
-        allowOutsideClick:
-            false,
-
-        allowEscapeKey:
-            false,
-
-        timer:
-            1000
-
-    });
-
-
-    localStorage.removeItem(
-        "user"
-    );
-
-
-    sessionStorage.clear();
-
-
-    setTimeout(
-        () => {
-
-            window.location.href =
-                "login.html";
-
-        },
-        1000
-    );
-
-}
-
-
-/* ==========================================
    POPULATE YEAR DROPDOWN
 ========================================== */
 
@@ -407,14 +256,14 @@ async function downloadReportFile(
                 "error",
 
             title:
-                "Download Failed",
+                "Download failed",
 
             text:
                 error.message ||
                 defaultErrorMessage,
 
             confirmButtonText:
-                "Okay",
+                "OK",
 
             confirmButtonColor:
                 "#ff7a00"
@@ -481,13 +330,13 @@ if (downloadPdfButton) {
                         "warning",
 
                     title:
-                        "Select a Month",
+                        "Select a month",
 
                     text:
                         "Please select a month before downloading the report.",
 
                     confirmButtonText:
-                        "Okay",
+                        "OK",
 
                     confirmButtonColor:
                         "#ff7a00"
@@ -512,13 +361,13 @@ if (downloadPdfButton) {
                         "warning",
 
                     title:
-                        "Select a Year",
+                        "Select a year",
 
                     text:
                         "Please select a year before downloading the report.",
 
                     confirmButtonText:
-                        "Okay",
+                        "OK",
 
                     confirmButtonColor:
                         "#ff7a00"
@@ -540,9 +389,6 @@ if (downloadPdfButton) {
             const confirmation =
                 await Swal.fire({
 
-                    icon:
-                        "question",
-
                     title:
                         "Download PDF?",
 
@@ -550,11 +396,6 @@ if (downloadPdfButton) {
 
                         <div class="download-confirmation">
 
-                            <div class="download-confirm-icon">
-
-                                <i class="fa-solid fa-file-pdf"></i>
-
-                            </div>
 
                             <p>
 
@@ -577,7 +418,7 @@ if (downloadPdfButton) {
                         true,
 
                     confirmButtonText:
-                        '<i class="fa-solid fa-download"></i> Download PDF',
+                        "Download PDF",
 
                     cancelButtonText:
                         "Cancel",
@@ -613,7 +454,6 @@ if (downloadPdfButton) {
 
             downloadPdfButton.innerHTML = `
 
-                <i class="fa-solid fa-spinner fa-spin"></i>
 
                 Preparing PDF...
 
@@ -648,11 +488,8 @@ if (downloadPdfButton) {
 
                 await Swal.fire({
 
-                    icon:
-                        "success",
-
                     title:
-                        "PDF Ready!",
+                        "PDF downloading",
 
                     html: `
 
@@ -672,7 +509,7 @@ if (downloadPdfButton) {
 
                             <p>
 
-                                has been downloaded successfully.
+                                is downloading.
 
                             </p>
 
@@ -754,13 +591,13 @@ if (downloadCsvButton) {
                         "warning",
 
                     title:
-                        "Select a Month",
+                        "Select a month",
 
                     text:
                         "Please select a month before downloading the attendance data.",
 
                     confirmButtonText:
-                        "Okay",
+                        "OK",
 
                     confirmButtonColor:
                         "#ff7a00"
@@ -785,13 +622,13 @@ if (downloadCsvButton) {
                         "warning",
 
                     title:
-                        "Select a Year",
+                        "Select a year",
 
                     text:
                         "Please select a year before downloading the attendance data.",
 
                     confirmButtonText:
-                        "Okay",
+                        "OK",
 
                     confirmButtonColor:
                         "#ff7a00"
@@ -813,9 +650,6 @@ if (downloadCsvButton) {
             const confirmation =
                 await Swal.fire({
 
-                    icon:
-                        "question",
-
                     title:
                         "Download CSV?",
 
@@ -823,11 +657,6 @@ if (downloadCsvButton) {
 
                         <div class="download-confirmation">
 
-                            <div class="download-confirm-icon csv-confirm-icon">
-
-                                <i class="fa-solid fa-file-csv"></i>
-
-                            </div>
 
                             <p>
 
@@ -849,7 +678,7 @@ if (downloadCsvButton) {
                         true,
 
                     confirmButtonText:
-                        '<i class="fa-solid fa-file-arrow-down"></i> Download CSV',
+                        "Download CSV",
 
                     cancelButtonText:
                         "Cancel",
@@ -885,7 +714,6 @@ if (downloadCsvButton) {
 
             downloadCsvButton.innerHTML = `
 
-                <i class="fa-solid fa-spinner fa-spin"></i>
 
                 Preparing File...
 
@@ -920,11 +748,8 @@ if (downloadCsvButton) {
 
                 await Swal.fire({
 
-                    icon:
-                        "success",
-
                     title:
-                        "CSV Ready!",
+                        "CSV downloading",
 
                     html: `
 
@@ -944,7 +769,7 @@ if (downloadCsvButton) {
 
                             <p>
 
-                                has been downloaded successfully.
+                                is downloading.
 
                             </p>
 

@@ -104,9 +104,9 @@ document.addEventListener(
                     togglePassword.innerHTML =
                         isPassword
 
-                            ? '<i class="fa-solid fa-eye-slash"></i>'
+                            ? "Hide"
 
-                            : '<i class="fa-solid fa-eye"></i>';
+                            : "Show";
 
                 }
             );
@@ -158,17 +158,12 @@ document.addEventListener(
                             "warning",
 
                         title:
-                            "Missing Login Details",
+                            "Missing login details",
 
                         html: `
 
                             <div class="login-alert-message">
 
-                                <div class="login-alert-icon">
-
-                                    <i class="fa-solid fa-user-lock"></i>
-
-                                </div>
 
                                 <p>
 
@@ -182,7 +177,7 @@ document.addEventListener(
                         `,
 
                         confirmButtonText:
-                            "Okay",
+                            "OK",
 
                         confirmButtonColor:
                             "#ff7a00",
@@ -220,7 +215,6 @@ document.addEventListener(
 
                     loginButton.innerHTML = `
 
-                        <i class="fa-solid fa-spinner fa-spin"></i>
 
                         Signing In...
 
@@ -303,18 +297,13 @@ document.addEventListener(
 
                             title:
                                 wrongDetails
-                                    ? "Login Failed"
-                                    : "Unable to Log In",
+                                    ? "Login failed"
+                                    : "Unable to log in",
 
                             html: `
 
                                 <div class="login-alert-message">
 
-                                    <div class="login-alert-icon error-alert-icon">
-
-                                        <i class="fa-solid fa-lock"></i>
-
-                                    </div>
 
                                     <p>
 
@@ -342,7 +331,7 @@ document.addEventListener(
                             `,
 
                             confirmButtonText:
-                                '<i class="fa-solid fa-rotate-right"></i> Try Again',
+                                "Try again",
 
                             confirmButtonColor:
                                 "#ff7a00",
@@ -389,11 +378,8 @@ document.addEventListener(
 
                     await Swal.fire({
 
-                        icon:
-                            "success",
-
                         title:
-                            "Welcome Back!",
+                            "Welcome back",
 
                         html: `
 
@@ -401,7 +387,6 @@ document.addEventListener(
 
                                 <div class="welcome-user-badge">
 
-                                    <i class="fa-solid fa-user-check"></i>
 
                                     ${escapeLoginHtml(
                                         displayName
@@ -411,18 +396,10 @@ document.addEventListener(
 
                                 <p>
 
-                                    You have successfully signed in to
+                                    You have signed in to
                                     the Mafori FC Attendance Register.
 
                                 </p>
-
-                                <span>
-
-                                    <i class="fa-solid fa-circle-check"></i>
-
-                                    Login Successful
-
-                                </span>
 
                             </div>
 
@@ -476,17 +453,12 @@ document.addEventListener(
                             "error",
 
                         title:
-                            "Connection Error",
+                            "Connection error",
 
                         html: `
 
                             <div class="login-alert-message">
 
-                                <div class="login-alert-icon error-alert-icon">
-
-                                    <i class="fa-solid fa-server"></i>
-
-                                </div>
 
                                 <p>
 
@@ -506,7 +478,7 @@ document.addEventListener(
                         `,
 
                         confirmButtonText:
-                            "Okay",
+                            "OK",
 
                         confirmButtonColor:
                             "#ff7a00",
@@ -542,98 +514,6 @@ document.addEventListener(
 
     }
 );
-
-
-/* =====================================
-   BACK BUTTON
-===================================== */
-
-async function goBack() {
-
-    const result =
-        await Swal.fire({
-
-            icon:
-                "question",
-
-            title:
-                "Leave Login Page?",
-
-            html: `
-
-                <div class="login-back-popup">
-
-                    <div class="back-popup-icon">
-
-                        <i class="fa-solid fa-arrow-left"></i>
-
-                    </div>
-
-                    <p>
-
-                        Do you want to return to the
-                        previous page?
-
-                    </p>
-
-                </div>
-
-            `,
-
-            showCancelButton:
-                true,
-
-            confirmButtonText:
-                '<i class="fa-solid fa-arrow-left"></i> Yes, Go Back',
-
-            cancelButtonText:
-                "Stay Here",
-
-            confirmButtonColor:
-                "#ff7a00",
-
-            cancelButtonColor:
-                "#64748b",
-
-            reverseButtons:
-                true,
-
-            customClass: {
-
-                popup:
-                    "login-popup"
-
-            }
-
-        });
-
-
-    if (
-        !result.isConfirmed
-    ) {
-
-        return;
-
-    }
-
-
-    if (
-        window.history.length >
-        1
-    ) {
-
-        window.history.back();
-
-    }
-
-    else {
-
-        window.location.href =
-            "index.html";
-
-    }
-
-}
 
 
 /* =====================================

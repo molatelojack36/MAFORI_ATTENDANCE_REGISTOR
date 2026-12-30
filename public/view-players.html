@@ -2,331 +2,83 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>View Players | Mafori FC</title>
-
-
-    <!-- =====================================
-         VIEW PLAYERS CSS
-    ====================================== -->
-
-    <link
-        rel="stylesheet"
-        href="view-players.css"
-    >
-
-
-    <!-- =====================================
-         FONT AWESOME
-    ====================================== -->
-
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    >
-
-
-    <!-- =====================================
-         SWEETALERT2
-    ====================================== -->
-
-    <script
-        src="https://cdn.jsdelivr.net/npm/sweetalert2@11"
-    ></script>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Squad list | Mafori FC</title>
+    <link rel="icon" href="crest.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 
 <body>
 
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" href="dashboard.html">
+                <img src="crest.png" alt="">
+                Mafori FC
+            </a>
+            <nav class="site-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="players.html" class="active">Players</a>
+                <a href="attendance.html">Attendance</a>
+                <a href="reports.html">Reports</a>
+                <a href="downloads.html">Downloads</a>
+                <a href="settings.html">Settings</a>
+                <a class="logout-link" href="#" onclick="logout(); return false;">Log out</a>
+            </nav>
+        </div>
+    </header>
 
-<!-- =====================================
-     SIDEBAR
-===================================== -->
-
-<div class="sidebar">
-
-
-    <!-- LOGO -->
-
-    <div class="logo">
-
-        <i class="fa-solid fa-futbol"></i>
-
-        <h2>
-            MAFORI FC
-        </h2>
-
+    <div class="page-title">
+        <div class="wrap">
+            <div>
+                <h1>Squad list</h1>
+                <p>Search, edit or remove players.</p>
+            </div>
+            <a class="button button-navy" href="add-player.html">Add player</a>
+        </div>
     </div>
 
-
-    <!-- NAVIGATION -->
-
-    <ul>
-
-
-        <!-- DASHBOARD -->
-
-        <li>
-
-            <a href="dashboard.html">
-
-                <i class="fa-solid fa-house"></i>
-
-                Dashboard
-
-            </a>
-
-        </li>
-
-
-        <!-- PLAYERS -->
-
-        <li class="active">
-
-            <a href="players.html">
-
-                <i class="fa-solid fa-users"></i>
-
-                Players
-
-            </a>
-
-        </li>
-
-
-        <!-- ATTENDANCE -->
-
-        <li>
-
-            <a href="attendance.html">
-
-                <i class="fa-solid fa-calendar-check"></i>
-
-                Attendance
-
-            </a>
-
-        </li>
-
-
-        <!-- REPORTS -->
-
-        <li>
-
-            <a href="reports.html">
-
-                <i class="fa-solid fa-chart-column"></i>
-
-                Reports
-
-            </a>
-
-        </li>
-
-
-        <!-- LOGOUT -->
-
-        <li>
-
-            <a
-                href="#"
-                onclick="logout(); return false;"
-            >
-
-                <i class="fa-solid fa-right-from-bracket"></i>
-
-                Logout
-
-            </a>
-
-        </li>
-
-
-    </ul>
-
-
-</div>
-
-
-
-<!-- =====================================
-     MAIN CONTENT
-===================================== -->
-
-<div class="main-content">
-
-
-    <!-- =================================
-         PAGE HEADER
-    ================================== -->
-
-    <div class="header">
-
-
-        <div>
-
-            <h1>
-                Player Management
-            </h1>
-
-            <p>
-                View, search, edit and remove Mafori FC players.
-            </p>
-
+    <main class="wrap">
+        <div class="toolbar">
+            <div class="search">
+                <label for="searchInput">Find a player</label>
+                <input type="text" id="searchInput" placeholder="Name, nickname or position" autocomplete="off">
+            </div>
         </div>
 
-
-        <!-- ADD PLAYER -->
-
-        <a
-            href="add-player.html"
-            class="add-btn"
-        >
-
-            <i class="fa-solid fa-plus"></i>
-
-            Add Player
-
-        </a>
-
-
-    </div>
-
-
-
-    <!-- =================================
-         PLAYER TABLE CARD
-    ================================== -->
-
-    <div class="table-card">
-
-
-        <!-- =================================
-             SEARCH
-        ================================== -->
-
-        <div class="table-header">
-
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search player..."
-                autocomplete="off"
-            >
-
-        </div>
-
-
-
-        <!-- =================================
-             SCROLLABLE TABLE
-        ================================== -->
-
-        <div class="table-scroll">
-
-
-            <table>
-
-
-                <!-- TABLE HEAD -->
-
+        <div class="table-wrap">
+            <table class="squad-table">
                 <thead>
-
                     <tr>
-
-                        <th>
-                            #
-                        </th>
-
-                        <th>
-                            First Name
-                        </th>
-
-                        <th>
-                            Last Name
-                        </th>
-
-                        <th>
-                            Nickname
-                        </th>
-
-                        <th>
-                            Position
-                        </th>
-
-                        <th>
-                            Date of Birth
-                        </th>
-
-                        <th>
-                            Status
-                        </th>
-
-                        <th>
-                            Actions
-                        </th>
-
+                        <th>#</th>
+                        <th>Surname</th>
+                        <th>First name</th>
+                        <th>Nickname</th>
+                        <th>Position</th>
+                        <th>Date of birth</th>
+                        <th>Status</th>
+                        <th></th>
                     </tr>
-
                 </thead>
-
-
-                <!-- TABLE BODY -->
-
-                <tbody id="playersTable">
-
-
-                    <!-- =================================
-                         LOADING MESSAGE
-                    ================================== -->
-
-                    <tr>
-
-                        <td
-                            colspan="8"
-                            class="no-data"
-                        >
-
-                            <i class="fa-solid fa-spinner fa-spin"></i>
-
-                            Loading players...
-
-                        </td>
-
-                    </tr>
-
-
-                </tbody>
-
-
+                <tbody id="playersTable"></tbody>
             </table>
-
-
         </div>
+    </main>
 
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>&copy; 2026 Mafori Football Club</span>
+            <span>Designed and developed by <strong>Jack Sathekge</strong></span>
+        </div>
+    </footer>
 
-    </div>
-
-
-</div>
-
-
-
-<!-- =====================================
-     JAVASCRIPT
-===================================== -->
-
-<script src="view-players.js"></script>
-
-
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="common.js"></script>
+    <script src="view-players.js"></script>
 </body>
 
 </html>

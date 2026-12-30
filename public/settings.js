@@ -31,7 +31,6 @@ document.addEventListener(
             );
 
 
-
         /* =====================================
            GET LOGGED-IN USER
         ===================================== */
@@ -58,7 +57,6 @@ document.addEventListener(
         }
 
 
-
         /* =====================================
            SESSION CHECK
         ===================================== */
@@ -74,7 +72,7 @@ document.addEventListener(
                     "warning",
 
                 title:
-                    "Session Expired",
+                    "Session expired",
 
                 html: `
 
@@ -98,7 +96,7 @@ document.addEventListener(
                 `,
 
                 confirmButtonText:
-                    '<i class="fa-solid fa-right-to-bracket"></i> Go to Login',
+                    "Go to login",
 
                 confirmButtonColor:
                     "#f97316",
@@ -119,7 +117,6 @@ document.addEventListener(
             return;
 
         }
-
 
 
         /* =====================================
@@ -171,14 +168,12 @@ document.addEventListener(
         }
 
 
-
         /* =====================================
            LOAD CLUB SETTINGS
            FROM LOCAL STORAGE
         ===================================== */
 
         loadLocalClubSettings();
-
 
 
         /* =====================================
@@ -221,7 +216,6 @@ document.addEventListener(
                             .trim();
 
 
-
                     /* =================================
                        EMPTY PASSWORDS
                     ================================= */
@@ -238,13 +232,13 @@ document.addEventListener(
                                 "warning",
 
                             title:
-                                "Missing Password Information",
+                                "Missing password information",
 
                             text:
                                 "Please complete all password fields.",
 
                             confirmButtonText:
-                                "Okay",
+                                "OK",
 
                             confirmButtonColor:
                                 "#f97316"
@@ -255,7 +249,6 @@ document.addEventListener(
                         return;
 
                     }
-
 
 
                     /* =================================
@@ -273,7 +266,7 @@ document.addEventListener(
                                 "warning",
 
                             title:
-                                "Passwords Do Not Match",
+                                "Passwords do not match",
 
                             html: `
 
@@ -297,7 +290,7 @@ document.addEventListener(
                             `,
 
                             confirmButtonText:
-                                "Try Again",
+                                "Try again",
 
                             confirmButtonColor:
                                 "#f97316"
@@ -308,7 +301,6 @@ document.addEventListener(
                         return;
 
                     }
-
 
 
                     /* =================================
@@ -326,7 +318,7 @@ document.addEventListener(
                                 "warning",
 
                             title:
-                                "Password Too Short",
+                                "Password too short",
 
                             html: `
 
@@ -350,7 +342,7 @@ document.addEventListener(
                             `,
 
                             confirmButtonText:
-                                "Okay",
+                                "OK",
 
                             confirmButtonColor:
                                 "#f97316"
@@ -361,7 +353,6 @@ document.addEventListener(
                         return;
 
                     }
-
 
 
                     /* =================================
@@ -379,13 +370,13 @@ document.addEventListener(
                                 "info",
 
                             title:
-                                "Choose a New Password",
+                                "Choose a new password",
 
                             text:
                                 "Your new password should be different from your current password.",
 
                             confirmButtonText:
-                                "Okay",
+                                "OK",
 
                             confirmButtonColor:
                                 "#f97316"
@@ -398,7 +389,6 @@ document.addEventListener(
                     }
 
 
-
                     /* =================================
                        CONFIRM PASSWORD CHANGE
                     ================================= */
@@ -406,26 +396,12 @@ document.addEventListener(
                     const confirmation =
                         await Swal.fire({
 
-                            icon:
-                                "question",
-
                             title:
-                                "Change Password?",
+                                "Change your password?",
 
                             html: `
 
                                 <div class="settings-confirm-popup">
-
-                                    <div
-                                        class="
-                                            settings-popup-icon
-                                            password-icon
-                                        "
-                                    >
-
-                                        <i class="fa-solid fa-lock"></i>
-
-                                    </div>
 
 
                                     <p>
@@ -451,10 +427,10 @@ document.addEventListener(
                                 true,
 
                             confirmButtonText:
-                                '<i class="fa-solid fa-key"></i> Change Password',
+                                "Change password",
 
                             cancelButtonText:
-                                '<i class="fa-solid fa-xmark"></i> Cancel',
+                                "Cancel",
 
                             confirmButtonColor:
                                 "#f97316",
@@ -478,7 +454,6 @@ document.addEventListener(
                         return;
 
                     }
-
 
 
                     /* =================================
@@ -505,14 +480,12 @@ document.addEventListener(
 
                         submitButton.innerHTML = `
 
-                            <i class="fa-solid fa-spinner fa-spin"></i>
 
                             Updating Password...
 
                         `;
 
                     }
-
 
 
                     try {
@@ -587,52 +560,25 @@ document.addEventListener(
                         }
 
 
-
                         /* =================================
                            SUCCESS
                         ================================= */
 
                         await Swal.fire({
 
-                            icon:
-                                "success",
-
                             title:
-                                "Password Changed!",
+                                "Password changed",
 
                             html: `
 
                                 <div class="settings-success-popup">
 
-                                    <div
-                                        class="
-                                            settings-success-badge
-                                            password-success
-                                        "
-                                    >
-
-                                        <i class="fa-solid fa-shield-halved"></i>
-
-                                        Password Updated
-
-                                    </div>
-
-
                                     <p>
 
                                         Your administrator password
-                                        has been changed successfully.
+                                        has been changed.
 
                                     </p>
-
-
-                                    <span>
-
-                                        <i class="fa-solid fa-circle-check"></i>
-
-                                        Account Secured
-
-                                    </span>
 
                                 </div>
 
@@ -671,14 +617,14 @@ document.addEventListener(
                                 "error",
 
                             title:
-                                "Password Update Failed",
+                                "Password update failed",
 
                             text:
                                 error.message ||
                                 "Server error. Please try again.",
 
                             confirmButtonText:
-                                "Try Again",
+                                "Try again",
 
                             confirmButtonColor:
                                 "#f97316"
@@ -706,7 +652,6 @@ document.addEventListener(
             );
 
         }
-
 
 
         /* =====================================
@@ -740,7 +685,6 @@ document.addEventListener(
                             .trim();
 
 
-
                     /* =================================
                        VALIDATE
                     ================================= */
@@ -756,13 +700,13 @@ document.addEventListener(
                                 "warning",
 
                             title:
-                                "Missing Information",
+                                "Missing information",
 
                             text:
                                 "Please enter your full name and username.",
 
                             confirmButtonText:
-                                "Okay",
+                                "OK",
 
                             confirmButtonColor:
                                 "#f97316"
@@ -775,7 +719,6 @@ document.addEventListener(
                     }
 
 
-
                     /* =================================
                        CONFIRM PROFILE
                     ================================= */
@@ -783,26 +726,12 @@ document.addEventListener(
                     const confirmation =
                         await Swal.fire({
 
-                            icon:
-                                "question",
-
                             title:
-                                "Save Profile Changes?",
+                                "Save your profile?",
 
                             html: `
 
                                 <div class="settings-confirm-popup">
-
-                                    <div
-                                        class="
-                                            settings-popup-icon
-                                            profile-icon
-                                        "
-                                    >
-
-                                        <i class="fa-solid fa-user-pen"></i>
-
-                                    </div>
 
 
                                     <p>
@@ -837,7 +766,7 @@ document.addEventListener(
                                 true,
 
                             confirmButtonText:
-                                '<i class="fa-solid fa-floppy-disk"></i> Save Profile',
+                                "Save profile",
 
                             cancelButtonText:
                                 "Cancel",
@@ -861,7 +790,6 @@ document.addEventListener(
                         return;
 
                     }
-
 
 
                     /* =================================
@@ -888,14 +816,12 @@ document.addEventListener(
 
                         submitButton.innerHTML = `
 
-                            <i class="fa-solid fa-spinner fa-spin"></i>
 
                             Saving Profile...
 
                         `;
 
                     }
-
 
 
                     try {
@@ -966,7 +892,6 @@ document.addEventListener(
                         }
 
 
-
                         /* =================================
                            UPDATE LOCAL USER
                         ================================= */
@@ -990,18 +915,14 @@ document.addEventListener(
                         );
 
 
-
                         /* =================================
                            SUCCESS
                         ================================= */
 
                         await Swal.fire({
 
-                            icon:
-                                "success",
-
                             title:
-                                "Profile Updated!",
+                                "Profile saved",
 
                             html: `
 
@@ -1009,7 +930,6 @@ document.addEventListener(
 
                                     <div class="settings-success-badge">
 
-                                        <i class="fa-solid fa-user-check"></i>
 
                                         ${escapeSettingsHtml(
                                             fullname
@@ -1021,18 +941,9 @@ document.addEventListener(
                                     <p>
 
                                         Your administrator profile
-                                        has been updated successfully.
+                                        has been updated.
 
                                     </p>
-
-
-                                    <span>
-
-                                        <i class="fa-solid fa-circle-check"></i>
-
-                                        Changes Saved
-
-                                    </span>
 
                                 </div>
 
@@ -1068,14 +979,14 @@ document.addEventListener(
                                 "error",
 
                             title:
-                                "Profile Update Failed",
+                                "Profile update failed",
 
                             text:
                                 error.message ||
                                 "Server error. Please try again.",
 
                             confirmButtonText:
-                                "Try Again",
+                                "Try again",
 
                             confirmButtonColor:
                                 "#f97316"
@@ -1103,7 +1014,6 @@ document.addEventListener(
             );
 
         }
-
 
 
         /* =====================================
@@ -1137,7 +1047,6 @@ document.addEventListener(
                             .trim();
 
 
-
                     /* =================================
                        VALIDATE
                     ================================= */
@@ -1153,13 +1062,13 @@ document.addEventListener(
                                 "warning",
 
                             title:
-                                "Missing Club Information",
+                                "Missing club information",
 
                             text:
                                 "Please enter the club name and system title.",
 
                             confirmButtonText:
-                                "Okay",
+                                "OK",
 
                             confirmButtonColor:
                                 "#f97316"
@@ -1172,7 +1081,6 @@ document.addEventListener(
                     }
 
 
-
                     /* =================================
                        CONFIRM
                     ================================= */
@@ -1180,26 +1088,12 @@ document.addEventListener(
                     const confirmation =
                         await Swal.fire({
 
-                            icon:
-                                "question",
-
                             title:
-                                "Save Club Settings?",
+                                "Save club details?",
 
                             html: `
 
                                 <div class="settings-confirm-popup">
-
-                                    <div
-                                        class="
-                                            settings-popup-icon
-                                            club-icon
-                                        "
-                                    >
-
-                                        <i class="fa-solid fa-futbol"></i>
-
-                                    </div>
 
 
                                     <strong>
@@ -1227,7 +1121,7 @@ document.addEventListener(
                                 true,
 
                             confirmButtonText:
-                                '<i class="fa-solid fa-floppy-disk"></i> Save Settings',
+                                "Save settings",
 
                             cancelButtonText:
                                 "Cancel",
@@ -1253,7 +1147,6 @@ document.addEventListener(
                     }
 
 
-
                     /* =================================
                        SAVE LOCALLY
                     ================================= */
@@ -1277,18 +1170,14 @@ document.addEventListener(
                     );
 
 
-
                     /* =================================
                        SUCCESS
                     ================================= */
 
                     await Swal.fire({
 
-                        icon:
-                            "success",
-
                         title:
-                            "Club Settings Saved!",
+                            "Club details saved",
 
                         html: `
 
@@ -1296,7 +1185,6 @@ document.addEventListener(
 
                                 <div class="settings-success-badge">
 
-                                    <i class="fa-solid fa-futbol"></i>
 
                                     ${escapeSettingsHtml(
                                         clubName
@@ -1311,15 +1199,6 @@ document.addEventListener(
                                     saved successfully on this browser.
 
                                 </p>
-
-
-                                <span>
-
-                                    <i class="fa-solid fa-circle-check"></i>
-
-                                    Settings Saved
-
-                                </span>
 
                             </div>
 
@@ -1346,7 +1225,6 @@ document.addEventListener(
 
     }
 );
-
 
 
 /* =====================================
@@ -1417,177 +1295,6 @@ function loadLocalClubSettings() {
     }
 
 }
-
-
-
-/* =====================================
-   POLISHED LOGOUT
-===================================== */
-
-async function logout() {
-
-    const result =
-        await Swal.fire({
-
-            icon:
-                "question",
-
-            title:
-                "Logout from Mafori FC?",
-
-            html: `
-
-                <div class="settings-logout-popup">
-
-                    <div class="logout-ball">
-
-                        <i class="fa-solid fa-futbol"></i>
-
-                    </div>
-
-
-                    <p>
-
-                        Are you sure you want to logout
-                        from the Mafori FC Attendance Register?
-
-                    </p>
-
-
-                    <span>
-
-                        Your saved settings, players and
-                        attendance records will not be affected.
-
-                    </span>
-
-                </div>
-
-            `,
-
-            showCancelButton:
-                true,
-
-            confirmButtonText:
-                '<i class="fa-solid fa-right-from-bracket"></i> Yes, Logout',
-
-            cancelButtonText:
-                '<i class="fa-solid fa-xmark"></i> Stay Logged In',
-
-            confirmButtonColor:
-                "#f97316",
-
-            cancelButtonColor:
-                "#64748b",
-
-            reverseButtons:
-                true,
-
-            focusCancel:
-                true,
-
-            showClass: {
-
-                popup:
-                    "settings-popup-in"
-
-            },
-
-            hideClass: {
-
-                popup:
-                    "settings-popup-out"
-
-            }
-
-        });
-
-
-    if (
-        !result.isConfirmed
-    ) {
-
-        return;
-
-    }
-
-
-
-    /* =====================================
-       LOGGING OUT
-    ===================================== */
-
-    Swal.fire({
-
-        title:
-            "Logging Out...",
-
-        html: `
-
-            <div class="settings-logout-loading">
-
-                <div class="logout-spinner-ball">
-
-                    <i class="fa-solid fa-futbol"></i>
-
-                </div>
-
-
-                <p>
-
-                    Signing you out of Mafori FC...
-
-                </p>
-
-            </div>
-
-        `,
-
-        showConfirmButton:
-            false,
-
-        allowOutsideClick:
-            false,
-
-        allowEscapeKey:
-            false,
-
-        timer:
-            1000
-
-    });
-
-
-
-    /* =====================================
-       CLEAR LOGIN SESSION
-    ===================================== */
-
-    localStorage.removeItem(
-        "user"
-    );
-
-
-    sessionStorage.clear();
-
-
-
-    /* =====================================
-       REDIRECT
-    ===================================== */
-
-    setTimeout(
-        () => {
-
-            window.location.href =
-                "login.html";
-
-        },
-        1000
-    );
-
-}
-
 
 
 /* =====================================

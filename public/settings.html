@@ -2,729 +2,115 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>
-        Mafori FC Settings
-    </title>
-
-
-    <!-- ==========================================
-         SETTINGS CSS
-    =========================================== -->
-
-    <link
-        rel="stylesheet"
-        href="settings.css"
-    >
-
-
-    <!-- ==========================================
-         GOOGLE FONT
-    =========================================== -->
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
-
-
-    <!-- ==========================================
-         FONT AWESOME
-    =========================================== -->
-
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Mafori FC</title>
+    <link rel="icon" href="crest.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 
 <body>
 
-
-    <!-- ==========================================
-         SIDEBAR
-    =========================================== -->
-
-    <div class="sidebar">
-
-
-        <h2>
-            ⚽ MAFORI FC
-        </h2>
-
-
-        <ul>
-
-
-            <!-- DASHBOARD -->
-
-            <li
-                onclick="location.href='dashboard.html'"
-            >
-
-                <i class="fa-solid fa-house"></i>
-
-                Dashboard
-
-            </li>
-
-
-            <!-- PLAYERS -->
-
-            <li
-                onclick="location.href='players.html'"
-            >
-
-                <i class="fa-solid fa-users"></i>
-
-                Players
-
-            </li>
-
-
-            <!-- ATTENDANCE -->
-
-            <li
-                onclick="location.href='attendance.html'"
-            >
-
-                <i class="fa-solid fa-calendar-check"></i>
-
-                Attendance
-
-            </li>
-
-
-            <!-- REPORTS -->
-
-            <li
-                onclick="location.href='reports.html'"
-            >
-
-                <i class="fa-solid fa-chart-column"></i>
-
-                Reports
-
-            </li>
-
-
-            <!-- DOWNLOADS -->
-
-            <li
-                onclick="location.href='downloads.html'"
-            >
-
-                <i class="fa-solid fa-download"></i>
-
-                Downloads
-
-            </li>
-
-
-            <!-- SETTINGS -->
-
-            <li class="active">
-
-                <i class="fa-solid fa-gear"></i>
-
-                Settings
-
-            </li>
-
-
-            <!-- LOGOUT -->
-
-            <li
-                class="logout-menu-item"
-                onclick="logout()"
-            >
-
-                <i class="fa-solid fa-right-from-bracket"></i>
-
-                Logout
-
-            </li>
-
-
-        </ul>
-
-    </div>
-
-
-
-    <!-- ==========================================
-         MAIN CONTENT
-    =========================================== -->
-
-    <div class="main">
-
-
-        <!-- ======================================
-             PAGE HEADER
-        ======================================= -->
-
-        <header>
-
-            <div>
-
-                <h1>
-
-                    <i class="fa-solid fa-gear"></i>
-
-                    Settings
-
-                </h1>
-
-
-                <p>
-
-                    Manage your Mafori FC
-                    system settings.
-
-                </p>
-
-            </div>
-
-        </header>
-
-
-
-        <!-- ======================================
-             SETTINGS GRID
-        ======================================= -->
-
-        <div class="settings-grid">
-
-
-
-            <!-- ==================================
-                 PROFILE SETTINGS
-            =================================== -->
-
-            <div class="settings-card profile-card">
-
-
-                <div class="card-header">
-
-
-                    <div class="icon-box">
-
-                        <i class="fa-solid fa-user"></i>
-
-                    </div>
-
-
-                    <div>
-
-                        <h2>
-                            Profile Settings
-                        </h2>
-
-                        <p>
-                            Administrator information
-                        </p>
-
-                    </div>
-
-
-                </div>
-
-
-
-                <form id="profileForm">
-
-
-                    <!-- FULL NAME -->
-
-                    <div class="input-group">
-
-                        <label for="fullname">
-
-                            Full Name
-
-                        </label>
-
-
-                        <input
-                            type="text"
-                            id="fullname"
-                            placeholder="Enter full name"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- USERNAME -->
-
-                    <div class="input-group">
-
-                        <label for="username">
-
-                            Username
-
-                        </label>
-
-
-                        <input
-                            type="text"
-                            id="username"
-                            placeholder="Enter username"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- ROLE -->
-
-                    <div class="input-group">
-
-                        <label for="role">
-
-                            Role
-
-                        </label>
-
-
-                        <input
-                            type="text"
-                            id="role"
-                            value="Administrator"
-                            readonly
-                        >
-
-                    </div>
-
-
-                    <!-- SAVE PROFILE -->
-
-                    <button
-                        type="submit"
-                        class="save-button"
-                    >
-
-                        <i class="fa-solid fa-floppy-disk"></i>
-
-                        Save Profile
-
-                    </button>
-
-
-                </form>
-
-
-            </div>
-
-
-
-            <!-- ==================================
-                 PASSWORD SETTINGS
-            =================================== -->
-
-            <div class="settings-card password-card">
-
-
-                <div class="card-header">
-
-
-                    <div class="icon-box">
-
-                        <i class="fa-solid fa-lock"></i>
-
-                    </div>
-
-
-                    <div>
-
-                        <h2>
-                            Change Password
-                        </h2>
-
-                        <p>
-                            Update your password
-                        </p>
-
-                    </div>
-
-
-                </div>
-
-
-
-                <form id="passwordForm">
-
-
-                    <!-- CURRENT PASSWORD -->
-
-                    <div class="input-group">
-
-                        <label for="currentPassword">
-
-                            Current Password
-
-                        </label>
-
-
-                        <input
-                            type="password"
-                            id="currentPassword"
-                            placeholder="Current password"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- NEW PASSWORD -->
-
-                    <div class="input-group">
-
-                        <label for="newPassword">
-
-                            New Password
-
-                        </label>
-
-
-                        <input
-                            type="password"
-                            id="newPassword"
-                            placeholder="New password"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- CONFIRM PASSWORD -->
-
-                    <div class="input-group">
-
-                        <label for="confirmPassword">
-
-                            Confirm Password
-
-                        </label>
-
-
-                        <input
-                            type="password"
-                            id="confirmPassword"
-                            placeholder="Confirm password"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- CHANGE PASSWORD -->
-
-                    <button
-                        type="submit"
-                        class="save-button"
-                    >
-
-                        <i class="fa-solid fa-key"></i>
-
-                        Change Password
-
-                    </button>
-
-
-                </form>
-
-
-            </div>
-
-
-
-            <!-- ==================================
-                 CLUB SETTINGS
-            =================================== -->
-
-            <div class="settings-card club-card">
-
-
-                <div class="card-header">
-
-
-                    <div class="icon-box">
-
-                        <i class="fa-solid fa-futbol"></i>
-
-                    </div>
-
-
-                    <div>
-
-                        <h2>
-                            Club Settings
-                        </h2>
-
-                        <p>
-                            Configure club information
-                        </p>
-
-                    </div>
-
-
-                </div>
-
-
-
-                <form id="clubForm">
-
-
-                    <!-- CLUB NAME -->
-
-                    <div class="input-group">
-
-                        <label for="clubName">
-
-                            Club Name
-
-                        </label>
-
-
-                        <input
-                            type="text"
-                            id="clubName"
-                            value="Mafori Football Club"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- SYSTEM TITLE -->
-
-                    <div class="input-group">
-
-                        <label for="systemTitle">
-
-                            System Title
-
-                        </label>
-
-
-                        <input
-                            type="text"
-                            id="systemTitle"
-                            value="Player Training Attendance Register"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- SAVE CLUB SETTINGS -->
-
-                    <button
-                        type="submit"
-                        class="save-button"
-                    >
-
-                        <i class="fa-solid fa-floppy-disk"></i>
-
-                        Save Club Settings
-
-                    </button>
-
-
-                </form>
-
-
-            </div>
-
-
-
-            <!-- ==================================
-                 SYSTEM INFORMATION
-            =================================== -->
-
-            <div class="settings-card system-card">
-
-
-                <div class="card-header">
-
-
-                    <div class="icon-box">
-
-                        <i class="fa-solid fa-circle-info"></i>
-
-                    </div>
-
-
-                    <div>
-
-                        <h2>
-                            System Information
-                        </h2>
-
-                        <p>
-                            Mafori FC Attendance System
-                        </p>
-
-                    </div>
-
-
-                </div>
-
-
-
-                <div class="system-details">
-
-
-                    <!-- SYSTEM -->
-
-                    <div class="info-row">
-
-                        <span>
-
-                            <i class="fa-solid fa-server"></i>
-
-                            System
-
-                        </span>
-
-
-                        <strong>
-                            Mafori FC Attendance
-                        </strong>
-
-                    </div>
-
-
-                    <!-- VERSION -->
-
-                    <div class="info-row">
-
-                        <span>
-
-                            <i class="fa-solid fa-code-branch"></i>
-
-                            Version
-
-                        </span>
-
-
-                        <strong>
-                            1.0.0
-                        </strong>
-
-                    </div>
-
-
-                    <!-- STATUS -->
-
-                    <div class="info-row">
-
-                        <span>
-
-                            <i class="fa-solid fa-circle-check"></i>
-
-                            Status
-
-                        </span>
-
-
-                        <strong class="online">
-
-                            <i class="fa-solid fa-circle"></i>
-
-                            Online
-
-                        </strong>
-
-                    </div>
-
-
-                    <!-- ACCESS -->
-
-                    <div class="info-row">
-
-                        <span>
-
-                            <i class="fa-solid fa-shield-halved"></i>
-
-                            Access
-
-                        </span>
-
-
-                        <strong>
-                            Administrator
-                        </strong>
-
-                    </div>
-
-
-                </div>
-
-
-
-                <!-- SYSTEM MESSAGE -->
-
-                <div class="system-message">
-
-                    <i class="fa-solid fa-circle-check"></i>
-
-
-                    <div>
-
-                        <strong>
-                            System Running Normally
-                        </strong>
-
-
-                        <p>
-
-                            All Mafori FC attendance
-                            services are operational.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-            </div>
-
-
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" href="dashboard.html">
+                <img src="crest.png" alt="">
+                Mafori FC
+            </a>
+            <nav class="site-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="players.html">Players</a>
+                <a href="attendance.html">Attendance</a>
+                <a href="reports.html">Reports</a>
+                <a href="downloads.html">Downloads</a>
+                <a href="settings.html" class="active">Settings</a>
+                <a class="logout-link" href="#" onclick="logout(); return false;">Log out</a>
+            </nav>
         </div>
+    </header>
 
-
+    <div class="page-title">
+        <div class="wrap">
+            <div>
+                <h1>Settings</h1>
+                <p>Your account and club details.</p>
+            </div>
+        </div>
     </div>
 
+    <main class="wrap">
+        <div class="two-column">
+            <section class="section">
+                <h2>Your profile</h2>
+                <p class="hint">You use this username to log in.</p>
+                <form id="profileForm">
+                    <div class="input-group">
+                        <label for="fullname">Full name</label>
+                        <input type="text" id="fullname" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="role">Role</label>
+                        <input type="text" id="role" value="Administrator" readonly>
+                    </div>
+                    <button type="submit">Save profile</button>
+                </form>
+            </section>
 
+            <section class="section">
+                <h2>Password</h2>
+                <p class="hint">Use at least 8 characters.</p>
+                <form id="passwordForm">
+                    <div class="input-group">
+                        <label for="currentPassword">Current password</label>
+                        <input type="password" id="currentPassword" autocomplete="current-password" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="newPassword">New password</label>
+                        <input type="password" id="newPassword" autocomplete="new-password" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="confirmPassword">New password again</label>
+                        <input type="password" id="confirmPassword" autocomplete="new-password" required>
+                    </div>
+                    <button type="submit">Change password</button>
+                </form>
+            </section>
 
-    <!-- ==========================================
-         SWEETALERT
-    =========================================== -->
+            <section class="section">
+                <h2>Club details</h2>
+                <p class="hint">Saved on this browser only.</p>
+                <form id="clubForm">
+                    <div class="input-group">
+                        <label for="clubName">Club name</label>
+                        <input type="text" id="clubName" value="Mafori Football Club" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="systemTitle">System title</label>
+                        <input type="text" id="systemTitle" value="Player Training Attendance Register" required>
+                    </div>
+                    <button type="submit">Save club details</button>
+                </form>
+            </section>
+        </div>
+    </main>
 
-    <script
-        src="https://cdn.jsdelivr.net/npm/sweetalert2@11"
-    ></script>
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>&copy; 2026 Mafori Football Club</span>
+            <span>Designed and developed by <strong>Jack Sathekge</strong></span>
+        </div>
+    </footer>
 
-
-    <!-- ==========================================
-         SETTINGS JS
-    =========================================== -->
-
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="common.js"></script>
     <script src="settings.js"></script>
-
-
 </body>
 
 </html>

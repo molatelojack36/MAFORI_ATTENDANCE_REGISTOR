@@ -2,191 +2,55 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>
-        Admin Login | Mafori FC
-    </title>
-
-
-    <!-- LOGIN CSS -->
-
-    <link
-        rel="stylesheet"
-        href="login.css"
-    >
-
-
-    <!-- GOOGLE FONT -->
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
-
-
-    <!-- FONT AWESOME -->
-
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
-    >
-
-
-    <!-- SWEETALERT -->
-
-    <script
-        src="https://cdn.jsdelivr.net/npm/sweetalert2@11"
-    ></script>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in | Mafori FC</title>
+    <link rel="icon" href="crest.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 
 <body>
 
-
-    <div class="overlay">
-
-
-        <div class="login-card">
-
-
-            <!-- BACK BUTTON -->
-
-            <div class="login-back-container">
-
-                <button
-                    type="button"
-                    class="login-back-button"
-                    onclick="goBack()"
-                >
-
-                    <i class="fa-solid fa-arrow-left"></i>
-
-                    Back
-
-                </button>
-
-            </div>
-
-
-            <!-- CLUB ICON -->
-
-            <div class="login-logo-icon">
-
-                <i class="fa-solid fa-futbol"></i>
-
-            </div>
-
-
-            <!-- TITLE -->
-
-            <h1>
-                MAFORI FOOTBALL CLUB
-            </h1>
-
-
-            <h3>
-                Administrator Login
-            </h3>
-
-
-            <!-- LOGIN FORM -->
-
-            <form id="loginForm">
-
-
-                <!-- USERNAME -->
-
-                <div class="login-input-box">
-
-                    <i class="fa-solid fa-user"></i>
-
-                    <input
-                        type="text"
-                        id="username"
-                        placeholder="Username"
-                        autocomplete="username"
-                        required
-                    >
-
-                </div>
-
-
-                <!-- PASSWORD -->
-
-                <div class="login-input-box password-input-box">
-
-                    <i class="fa-solid fa-lock"></i>
-
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Password"
-                        autocomplete="current-password"
-                        required
-                    >
-
-
-                    <button
-                        type="button"
-                        class="password-toggle"
-                        id="togglePassword"
-                        aria-label="Show password"
-                    >
-
-                        <i class="fa-solid fa-eye"></i>
-
-                    </button>
-
-                </div>
-
-
-                <!-- LOGIN BUTTON -->
-
-                <button
-                    type="submit"
-                    class="login-submit-button"
-                >
-
-                    <i class="fa-solid fa-right-to-bracket"></i>
-
-                    Login
-
-                </button>
-
-
-            </form>
-
-
-            <!-- FOOTER -->
-
-            <div class="login-footer">
-
-                <i class="fa-solid fa-shield-halved"></i>
-
-                Secure administrator access
-
-            </div>
-
-
+    <div class="entry">
+        <div class="entry-crest">
+            <img src="crest.png" alt="Mafori Football Club crest">
         </div>
 
+        <main class="entry-content">
+            <h1>Log in</h1>
+            <p>For Mafori FC administrators.</p>
 
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" autocomplete="username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="password-field">
+                        <input type="password" id="password" autocomplete="current-password" required>
+                        <button type="button" class="password-toggle" id="togglePassword">Show</button>
+                    </div>
+                </div>
+                <button type="submit" class="login-submit-button">Log in</button>
+            </form>
+
+            <a href="index.html">Back to home</a>
+        </main>
     </div>
 
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>&copy; 2026 Mafori Football Club</span>
+            <span>Designed and developed by <strong>Jack Sathekge</strong></span>
+        </div>
+    </footer>
 
-    <!-- LOGIN JS -->
-
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="login.js"></script>
-
-
 </body>
 
 </html>

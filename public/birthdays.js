@@ -149,24 +149,11 @@ async function checkPlayerBirthdays() {
 
                 birthdayHtml += `
 
-                    <div
-                        style="
-                            margin-bottom:12px;
-                            padding:12px;
-                            border-radius:10px;
-                            background:#fff7e6;
-                            text-align:left;
-                        "
-                    >
+                    <div class="birthday">
 
-                        <strong
-                            style="
-                                color:#0b1f3a;
-                                font-size:15px;
-                            "
-                        >
+                        <strong>
 
-                            🎂 ${escapeBirthdayHtml(
+                            ${escapeBirthdayHtml(
                                 fullName
                             )}
                             ${escapeBirthdayHtml(
@@ -175,14 +162,7 @@ async function checkPlayerBirthdays() {
 
                         </strong>
 
-                        <br>
-
-                        <span
-                            style="
-                                color:#555;
-                                font-size:13px;
-                            "
-                        >
+                        <span>
 
                             ${escapeBirthdayHtml(
                                 player.position ||
@@ -210,9 +190,9 @@ async function checkPlayerBirthdays() {
         const title =
             birthdays.length === 1
 
-                ? "🎉 Player Birthday Today!"
+                ? "Birthday today"
 
-                : "🎉 Player Birthdays Today!";
+                : "Birthdays today";
 
 
         /* ======================================
@@ -221,9 +201,6 @@ async function checkPlayerBirthdays() {
 
         await Swal.fire({
 
-            icon:
-                "success",
-
             title:
                 title,
 
@@ -231,41 +208,14 @@ async function checkPlayerBirthdays() {
 
                 <div>
 
-                    <p
-                        style="
-                            margin-bottom:15px;
-                            color:#555;
-                        "
-                    >
-
-                        ${
-                            birthdays.length === 1
-                                ? "Today is a special day for one of the Mafori FC players."
-                                : `Today is a special day for ${birthdays.length} Mafori FC players.`
-                        }
-
-                    </p>
-
                     ${birthdayHtml}
-
-                    <p
-                        style="
-                            margin-top:15px;
-                            font-size:13px;
-                            color:#666;
-                        "
-                    >
-
-                        🧡 Wishing them a happy birthday from Mafori FC!
-
-                    </p>
 
                 </div>
 
             `,
 
             confirmButtonText:
-                "Happy Birthday! 🎂",
+                "Close",
 
             confirmButtonColor:
                 "#ff9800",
