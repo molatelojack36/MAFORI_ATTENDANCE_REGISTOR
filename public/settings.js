@@ -317,7 +317,7 @@ document.addEventListener(
 
                     if (
                         newPassword.length <
-                        6
+                        8
                     ) {
 
                         await Swal.fire({
@@ -341,7 +341,7 @@ document.addEventListener(
                                     <span>
 
                                         Password must contain at least
-                                        6 characters.
+                                        8 characters.
 
                                     </span>
 

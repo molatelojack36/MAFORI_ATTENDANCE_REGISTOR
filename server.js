@@ -17,7 +17,7 @@ require("dotenv").config();
 
 const express = require("express");
 
-const cors = require("cors");
+const crypto = require("crypto");
 
 const path = require("path");
 
@@ -245,8 +245,43 @@ async function verifyPassword(
    MIDDLEWARE
 ===================================================== */
 
+/*
+   Render runs the app behind a proxy.
+   This lets Express detect HTTPS correctly.
+*/
+
+app.set(
+    "trust proxy",
+    1
+);
+
+
+app.disable(
+    "x-powered-by"
+);
+
+
 app.use(
-    cors()
+    (req, res, next) => {
+
+        res.setHeader(
+            "X-Content-Type-Options",
+            "nosniff"
+        );
+
+        res.setHeader(
+            "X-Frame-Options",
+            "DENY"
+        );
+
+        res.setHeader(
+            "Referrer-Policy",
+            "same-origin"
+        );
+
+        next();
+
+    }
 );
 
 
@@ -271,12 +306,287 @@ app.use(
 );
 
 
+/* =====================================================
+   LOGIN SESSIONS
+
+   After login the browser receives a signed cookie.
+   JavaScript cannot read it and it cannot be edited
+   without breaking the signature.
+===================================================== */
+
+const SESSION_COOKIE =
+    "mafori_session";
+
+
+const SESSION_HOURS =
+    12;
+
+
+const SESSION_MS =
+    SESSION_HOURS * 60 * 60 * 1000;
+
+
+/*
+   The signing key is made from the Supabase secret key,
+   so no extra environment variable is needed.
+*/
+
+const SESSION_KEY =
+    crypto
+        .createHmac(
+            "sha256",
+            process.env.SUPABASE_SERVICE_ROLE_KEY ||
+            crypto.randomBytes(32)
+        )
+        .update("mafori-attendance-session-v1")
+        .digest();
+
+
+function signSession(payload) {
+
+    return crypto
+        .createHmac(
+            "sha256",
+            SESSION_KEY
+        )
+        .update(payload)
+        .digest("base64url");
+
+}
+
+
+function startSession(req, res, userId) {
+
+    const payload =
+        Buffer.from(
+            JSON.stringify({
+
+                id:
+                    userId,
+
+                expires:
+                    Date.now() + SESSION_MS
+
+            })
+        ).toString("base64url");
+
+
+    res.cookie(
+        SESSION_COOKIE,
+        `${payload}.${signSession(payload)}`,
+        {
+
+            httpOnly:
+                true,
+
+            sameSite:
+                "lax",
+
+            secure:
+                req.secure,
+
+            maxAge:
+                SESSION_MS,
+
+            path:
+                "/"
+
+        }
+    );
+
+}
+
+
+function readSession(req) {
+
+    const cookie =
+        String(
+            req.headers.cookie || ""
+        )
+            .split(";")
+            .map(
+                item => item.trim()
+            )
+            .find(
+                item =>
+                    item.startsWith(
+                        `${SESSION_COOKIE}=`
+                    )
+            );
+
+
+    if (!cookie) {
+
+        return null;
+
+    }
+
+
+    const [payload, signature] =
+        cookie
+            .slice(
+                SESSION_COOKIE.length + 1
+            )
+            .split(".");
+
+
+    if (
+        !payload ||
+        !signature
+    ) {
+
+        return null;
+
+    }
+
+
+    const expected =
+        Buffer.from(
+            signSession(payload)
+        );
+
+
+    const received =
+        Buffer.from(signature);
+
+
+    if (
+        expected.length !== received.length ||
+        !crypto.timingSafeEqual(
+            expected,
+            received
+        )
+    ) {
+
+        return null;
+
+    }
+
+
+    try {
+
+        const session =
+            JSON.parse(
+                Buffer
+                    .from(
+                        payload,
+                        "base64url"
+                    )
+                    .toString("utf8")
+            );
+
+
+        if (
+            !session.id ||
+            !(session.expires > Date.now())
+        ) {
+
+            return null;
+
+        }
+
+
+        return session;
+
+    }
+
+    catch (_) {
+
+        return null;
+
+    }
+
+}
+
+
+/* =====================================================
+   PROTECT PAGES
+
+   Only the home page and login page are public.
+===================================================== */
+
+const publicPages = [
+
+    "/",
+
+    "/index.html",
+
+    "/login.html"
+
+];
+
+
+app.use(
+    (req, res, next) => {
+
+        const page =
+            req.path.toLowerCase();
+
+
+        if (
+            page !== "/" &&
+            !page.endsWith(".html")
+        ) {
+
+            return next();
+
+        }
+
+
+        /*
+           Stops the Back button from showing
+           an old page after logout.
+        */
+
+        res.setHeader(
+            "Cache-Control",
+            "no-store"
+        );
+
+
+        if (
+            publicPages.includes(page) ||
+            readSession(req)
+        ) {
+
+            return next();
+
+        }
+
+
+        return res.redirect(
+            "/login.html"
+        );
+
+    }
+);
+
+
 app.use(
     express.static(
         path.join(
             __dirname,
             "public"
-        )
+        ),
+        {
+
+            setHeaders:
+                (res, filePath) => {
+
+                    if (
+                        filePath.endsWith(".html")
+                    ) {
+
+                        res.setHeader(
+                            "Cache-Control",
+                            "no-store"
+                        );
+
+                    }
+
+                }
+
+        }
     )
 );
 
@@ -340,6 +650,156 @@ app.get(
 
 
 /* =====================================================
+   LIMIT FAILED LOGINS
+
+   10 wrong attempts blocks that username, from that
+   connection, for 15 minutes.
+===================================================== */
+
+const MAX_FAILED_LOGINS =
+    10;
+
+
+const LOGIN_BLOCK_MS =
+    15 * 60 * 1000;
+
+
+const failedLogins =
+    new Map();
+
+
+function getLoginKey(req, username) {
+
+    return `${req.ip}|${username.toLowerCase()}`;
+
+}
+
+
+function isLoginBlocked(key) {
+
+    const record =
+        failedLogins.get(key);
+
+
+    if (!record) {
+
+        return false;
+
+    }
+
+
+    if (
+        record.resetAt <= Date.now()
+    ) {
+
+        failedLogins.delete(key);
+
+        return false;
+
+    }
+
+
+    return record.count >= MAX_FAILED_LOGINS;
+
+}
+
+
+function recordFailedLogin(key) {
+
+    const now =
+        Date.now();
+
+
+    if (
+        failedLogins.size > 1000
+    ) {
+
+        for (
+            const [savedKey, saved]
+            of failedLogins
+        ) {
+
+            if (
+                saved.resetAt <= now
+            ) {
+
+                failedLogins.delete(savedKey);
+
+            }
+
+        }
+
+    }
+
+
+    const record =
+        failedLogins.get(key) ||
+        {
+
+            count:
+                0,
+
+            resetAt:
+                now + LOGIN_BLOCK_MS
+
+        };
+
+
+    record.count++;
+
+
+    failedLogins.set(
+        key,
+        record
+    );
+
+}
+
+
+/* =====================================================
+   LOGOUT API
+===================================================== */
+
+app.post(
+    "/api/logout",
+
+    (req, res) => {
+
+        res.clearCookie(
+            SESSION_COOKIE,
+            {
+
+                httpOnly:
+                    true,
+
+                sameSite:
+                    "lax",
+
+                secure:
+                    req.secure,
+
+                path:
+                    "/"
+
+            }
+        );
+
+
+        return res.json({
+
+            success:
+                true,
+
+            message:
+                "Logged out."
+
+        });
+
+    }
+);
+
+
+/* =====================================================
    LOGIN API
    BCRYPT PASSWORD HASHING
 ===================================================== */
@@ -386,6 +846,38 @@ app.post(
 
                         message:
                             "Username and password are required."
+
+                    });
+
+            }
+
+
+            /* =========================================
+               TOO MANY WRONG ATTEMPTS
+            ========================================= */
+
+            const loginKey =
+                getLoginKey(
+                    req,
+                    username
+                );
+
+
+            if (
+                isLoginBlocked(loginKey)
+            ) {
+
+                return res
+                    .status(
+                        429
+                    )
+                    .json({
+
+                        success:
+                            false,
+
+                        message:
+                            "Too many failed login attempts. Please wait 15 minutes and try again."
 
                     });
 
@@ -457,6 +949,9 @@ app.post(
 
             if (!user) {
 
+                recordFailedLogin(loginKey);
+
+
                 return res
                     .status(
                         401
@@ -491,6 +986,9 @@ app.post(
             if (
                 !passwordMatches
             ) {
+
+                recordFailedLogin(loginKey);
+
 
                 return res
                     .status(
@@ -604,6 +1102,16 @@ app.post(
                Never send password to browser.
             ========================================= */
 
+            failedLogins.delete(loginKey);
+
+
+            startSession(
+                req,
+                res,
+                user.id
+            );
+
+
             return res.json({
 
                 success:
@@ -658,6 +1166,141 @@ app.post(
                 });
 
         }
+
+    }
+);
+
+
+/* =====================================================
+   LOGIN REQUIRED
+
+   IMPORTANT:
+   Every /api route BELOW this point needs a login.
+   Only logout, login and the health check are public.
+===================================================== */
+
+app.use(
+    "/api",
+
+    (req, res, next) => {
+
+        res.setHeader(
+            "Cache-Control",
+            "no-store"
+        );
+
+
+        if (
+            req.path === "/health"
+        ) {
+
+            return next();
+
+        }
+
+
+        const session =
+            readSession(req);
+
+
+        if (!session) {
+
+            /*
+               A PDF or CSV link opened directly
+               goes to the login page.
+            */
+
+            if (
+                req.method === "GET" &&
+                req.accepts([
+                    "json",
+                    "html"
+                ]) === "html"
+            ) {
+
+                return res.redirect(
+                    "/login.html"
+                );
+
+            }
+
+
+            return res
+                .status(
+                    401
+                )
+                .json({
+
+                    success:
+                        false,
+
+                    message:
+                        "Your session has expired. Please log in again."
+
+                });
+
+        }
+
+
+        req.userId =
+            String(session.id);
+
+
+        /*
+           Keep active users logged in.
+        */
+
+        if (
+            session.expires - Date.now() <
+            SESSION_MS / 2
+        ) {
+
+            startSession(
+                req,
+                res,
+                session.id
+            );
+
+        }
+
+
+        return next();
+
+    }
+);
+
+
+/* =====================================================
+   USERS CAN ONLY OPEN THEIR OWN PROFILE
+===================================================== */
+
+app.use(
+    "/api/users/:id",
+
+    (req, res, next) => {
+
+        if (
+            req.params.id !== req.userId
+        ) {
+
+            return res
+                .status(
+                    403
+                )
+                .json({
+
+                    success:
+                        false,
+
+                    message:
+                        "You can only access your own profile."
+
+                });
+
+        }
+
+
+        return next();
 
     }
 );
@@ -1241,12 +1884,13 @@ app.put(
 
         try {
 
+            /*
+               Use the logged-in user,
+               not an ID sent by the browser.
+            */
+
             const userId =
-                String(
-                    req.body.user_id ||
-                    ""
-                )
-                    .trim();
+                req.userId;
 
 
             /*
@@ -2168,7 +2812,7 @@ app.post(
 
             if (
                 dateOfBirth &&
-                !/^\d{4}-\d{2}-\d{2}$/.test(
+                !isValidBirthDate(
                     dateOfBirth
                 )
             ) {
@@ -2572,7 +3216,7 @@ app.put(
 
             if (
                 dateOfBirth &&
-                !/^\d{4}-\d{2}-\d{2}$/.test(
+                !isValidBirthDate(
                     dateOfBirth
                 )
             ) {
@@ -5001,6 +5645,28 @@ app.put(
             }
 
 
+            if (
+                date >
+                getSouthAfricaDateParts().date
+            ) {
+
+                return res
+                    .status(
+                        400
+                    )
+                    .json({
+
+                        success:
+                            false,
+
+                        message:
+                            "Attendance cannot be recorded for a future date."
+
+                    });
+
+            }
+
+
             /* =========================================
                VALIDATE STATUS
             ========================================= */
@@ -6585,61 +7251,93 @@ async function getMonthlyReportData(
         sessionIds.length > 0
     ) {
 
-        const {
+        /*
+           Supabase returns at most 1000 rows per request,
+           so load the month in pages.
+        */
 
-            data,
+        const pageSize =
+            1000;
 
-            error
 
-        } =
-            await supabase
+        for (
+            let from = 0;
+            ;
+            from += pageSize
+        ) {
 
-                .from(
-                    "attendance"
-                )
+            const {
 
-                .select(
-                    "id, player_id, session_id, attendance_status"
-                )
+                data,
 
-                .in(
-                    "session_id",
-                    sessionIds
-                )
+                error
 
-                .order(
-                    "id",
-                    {
-                        ascending:
-                            true
-                    }
+            } =
+                await supabase
+
+                    .from(
+                        "attendance"
+                    )
+
+                    .select(
+                        "id, player_id, session_id, attendance_status"
+                    )
+
+                    .in(
+                        "session_id",
+                        sessionIds
+                    )
+
+                    .order(
+                        "id",
+                        {
+                            ascending:
+                                true
+                        }
+                    )
+
+                    .range(
+                        from,
+                        from + pageSize - 1
+                    );
+
+
+            if (error) {
+
+                console.error(
+                    "Monthly attendance error:",
+                    error
                 );
 
 
-        if (
-            error
-        ) {
+                throw new Error(
+                    error.message ||
+                    "Unable to load monthly attendance."
+                );
 
-            console.error(
-                "Monthly attendance error:",
-                error
+            }
+
+
+            const rows =
+                Array.isArray(data)
+                    ? data
+                    : [];
+
+
+            attendance.push(
+                ...rows
             );
 
 
-            throw new Error(
-                error.message ||
-                "Unable to load monthly attendance."
-            );
+            if (
+                rows.length < pageSize
+            ) {
+
+                break;
+
+            }
 
         }
-
-
-        attendance =
-            Array.isArray(
-                data
-            )
-                ? data
-                : [];
 
     }
 

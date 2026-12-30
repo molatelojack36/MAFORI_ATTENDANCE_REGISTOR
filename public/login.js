@@ -36,6 +36,48 @@ document.addEventListener(
 
 
         /* =====================================
+           END ANY OLD SESSION
+
+           Every Logout button opens this page,
+           so the server session ends here.
+        ===================================== */
+
+        const pageShown =
+            document.prerendering
+
+                ? new Promise(
+                    resolve =>
+                        document.addEventListener(
+                            "prerenderingchange",
+                            resolve,
+                            {
+                                once:
+                                    true
+                            }
+                        )
+                )
+
+                : Promise.resolve();
+
+
+        const logoutFinished =
+            pageShown
+                .then(
+                    () =>
+                        fetch(
+                            "/api/logout",
+                            {
+                                method:
+                                    "POST"
+                            }
+                        )
+                )
+                .catch(
+                    () => {}
+                );
+
+
+        /* =====================================
            PASSWORD TOGGLE
         ===================================== */
 
@@ -189,6 +231,9 @@ document.addEventListener(
 
                 try {
 
+                    await logoutFinished;
+
+
                     const response =
                         await fetch(
 
@@ -247,13 +292,19 @@ document.addEventListener(
                         !result.success
                     ) {
 
+                        const wrongDetails =
+                            response.status === 401;
+
+
                         await Swal.fire({
 
                             icon:
                                 "error",
 
                             title:
-                                "Login Failed",
+                                wrongDetails
+                                    ? "Login Failed"
+                                    : "Unable to Log In",
 
                             html: `
 
@@ -278,8 +329,11 @@ document.addEventListener(
 
                                     <span>
 
-                                        Please check your login details
-                                        and try again.
+                                        ${
+                                            wrongDetails
+                                                ? "Please check your login details and try again."
+                                                : "This is not a problem with your password. Please try again later."
+                                        }
 
                                     </span>
 
